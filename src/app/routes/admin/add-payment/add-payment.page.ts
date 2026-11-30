@@ -138,7 +138,7 @@ export class AddPaymentPage implements AfterViewInit {
       });
       if (!identity) return;
       const data = {
-        bank: "94932663-923d-48a3-b13a-6b0bea8f3608",
+        bank: "BAA600D1-4826-483A-8A49-81C92D6F9DBD",
         "channel": "eea602fb-749e-460a-9805-9f993fc0036a",
         "terminal": "0",
         "ip": "127.0.0.1",
@@ -301,13 +301,15 @@ getFechaActualISO(): string {
   this.paymentForm.patchValue({ amount: finalAmount });
 
   // 4. Preparar la data para el envío
+  const clientIdentity = {
+    doctype: this._emisionService.data_user?.prefix || '',
+    docid: +this._emisionService.data_user?.rif || '',
+  };
   const data = {
     ip: "10.1.1.1",
     channel: "APP",
-    client: {
-      doctype: this._emisionService.data_user?.prefix || '',
-      docid: +this._emisionService.data_user?.rif || '',
-    },
+    client: clientIdentity,
+    payer: { ...clientIdentity },
     cardnumber: this._emisionService.CardNumber,
     amount: finalAmount,
     payphone: this.paymentForm.get('phone_provider')?.value + '' + this.paymentForm.get('phone')?.value,

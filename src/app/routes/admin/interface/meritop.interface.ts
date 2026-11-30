@@ -128,6 +128,10 @@ export interface addPayment {
         doctype: string,
         docid: number | string
     },
+    payer?: {
+        doctype: string,
+        docid: number | string
+    } | null,
     cardnumber: string,
     amount:number,
     payphone: string,

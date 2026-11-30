@@ -766,6 +766,61 @@
   min-width: 0;
 }
 
+.pay-form-field--full {
+  grid-column: 1 / -1;
+}
+
+.payer-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.payer-toggle__btn {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #f4f4f7;
+  color: #4b5563;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+
+  &:hover {
+    background: #e9e9ee;
+    color: #111;
+  }
+
+  &.active {
+    background: #f36a21;
+    border-color: #f36a21;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(243, 106, 33, 0.25);
+  }
+}
+
+.payer-hint {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+.payer-doc-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.payer-doc-row__type {
+  flex: 0 0 82px;
+}
+
+.payer-doc-row__id {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .date-quick-buttons {
   display: flex;
   align-items: center;

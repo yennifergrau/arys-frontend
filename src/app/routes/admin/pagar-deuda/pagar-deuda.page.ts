@@ -78,6 +78,26 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
   public payPhone = '';
   public paidOn = '';
   public concept = '';
+  public isThirdPartyPayer = false;
+  public payerDocType: 'V' | 'E' | 'J' | 'G' | 'P' = 'V';
+  public payerDocId = '';
+  public readonly payerDocTypes: Array<'V' | 'E' | 'J' | 'G' | 'P'> = ['V', 'E', 'J', 'G', 'P'];
+
+  public setThirdPartyPayer(isThirdParty: boolean): void {
+    this.isThirdPartyPayer = isThirdParty;
+    if (!isThirdParty) {
+      this.payerDocId = '';
+    }
+  }
+
+  public onPayerDocIdInput(ev: any): void {
+    const raw = (ev?.target?.value ?? '').toString();
+    const digits = raw.replace(/\D/g, '').slice(0, 12);
+    this.payerDocId = digits;
+    if (ev?.target && ev.target.value !== digits) {
+      ev.target.value = digits;
+    }
+  }
 
   public get todayDateString(): string {
     return this.toDateInputString(new Date());
@@ -775,16 +795,36 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
       return;
     }
 
+    const clientIdentity = {
+      doctype: String(this.docType).trim().toUpperCase(),
+      docid: Number(this.docId)
+    };
+
+    let payerIdentity = { ...clientIdentity };
+    if (this.isThirdPartyPayer) {
+      const cleanPayerDocType = String(this.payerDocType || '').trim().toUpperCase();
+      const cleanPayerDocId = (this.payerDocId ?? '').toString().replace(/\D/g, '');
+      this.payerDocId = cleanPayerDocId;
+
+      if (!cleanPayerDocType || !/^\d{5,12}$/.test(cleanPayerDocId)) {
+        this.showToast('Ingresa una cédula o RIF válido de la persona que realizó el pago.', 'warning');
+        return;
+      }
+
+      payerIdentity = {
+        doctype: cleanPayerDocType,
+        docid: Number(cleanPayerDocId)
+      };
+    }
+
     this.showLoading = true;
     this.showVerificationError = false;
 
     const paymentData: addPayment = {
       ip: '127.0.0.1',
       channel: 'APP',
-      client: {
-        doctype: String(this.docType).trim().toUpperCase(),
-        docid: Number(this.docId)
-      },
+      client: clientIdentity,
+      payer: payerIdentity,
       cardnumber: String(this.cardNumber).trim(),
       amount: this.payAmount,
       payphone: cleanPhone,
@@ -980,6 +1020,9 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
       '📌 Datos del cliente y del pago:',
       clientName ? `• Cliente: ${clientName}` : '',
       clientCedula ? `• Cédula/RIF: ${clientCedula}` : '',
+      this.isThirdPartyPayer && this.payerDocId
+        ? `• Cédula/RIF del pagador: ${this.payerDocType}-${this.payerDocId}`
+        : '',
       `• Método intentado: ${this.selectedPaymentTypeName}`,
       this.payPhone ? `• Teléfono emisor: ${this.payPhone}` : '',
       `• Banco emisor: ${bankName}`,

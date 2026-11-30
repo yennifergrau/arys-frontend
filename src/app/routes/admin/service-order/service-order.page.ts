@@ -792,7 +792,7 @@ export class ServiceOrderPage implements OnInit, ViewWillEnter {
       }
 
       const payload = {
-        bank: '94932663-923d-48a3-b13a-6b0bea8f3608',
+        bank: 'BAA600D1-4826-483A-8A49-81C92D6F9DBD',
         channel: 'eea602fb-749e-460a-9805-9f993fc0036a',
         terminal: '0',
         ip: '127.0.0.1',

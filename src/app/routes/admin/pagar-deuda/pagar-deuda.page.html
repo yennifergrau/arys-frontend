@@ -234,6 +234,63 @@
           <div class="pay-form-divider" aria-hidden="true"></div>
 
           <div class="pay-form-fields">
+            <div class="pay-form-field pay-form-field--full">
+              <label class="form-label fw-bold text-muted small">¿Desde qué cuenta pagaste?</label>
+              <div class="payer-toggle" role="group" aria-label="¿Desde qué cuenta pagaste?">
+                <button
+                  type="button"
+                  class="payer-toggle__btn"
+                  [class.active]="!isThirdPartyPayer"
+                  (click)="setThirdPartyPayer(false)">
+                  Mi cuenta
+                </button>
+                <button
+                  type="button"
+                  class="payer-toggle__btn"
+                  [class.active]="isThirdPartyPayer"
+                  (click)="setThirdPartyPayer(true)">
+                  Otra persona
+                </button>
+              </div>
+              <p class="payer-hint mb-0 mt-2">
+                <ng-container *ngIf="!isThirdPartyPayer">
+                  Ingresa los datos de tu cuenta desde donde realizaste el pago<ng-container *ngIf="docType && docId"> ({{ docType }}-{{ docId }})</ng-container>.
+                </ng-container>
+                <ng-container *ngIf="isThirdPartyPayer">
+                  Ingresa los datos de la persona que realizó el pago (cédula/RIF, banco origen y teléfono).
+                </ng-container>
+              </p>
+              <div class="payer-doc-wrap mt-2" *ngIf="isThirdPartyPayer">
+                <label class="form-label fw-bold text-muted small" for="payerDocId">Cédula / RIF del pagador</label>
+                <div class="payer-doc-row">
+                  <div class="bank-native-select payer-doc-row__type">
+                    <div class="bank-native-select__value" aria-hidden="true">
+                      {{ payerDocType }}
+                    </div>
+                    <select
+                      id="payerDocType"
+                      class="form-control custom-input"
+                      [(ngModel)]="payerDocType"
+                      aria-label="Tipo de documento del pagador">
+                      <option *ngFor="let dt of payerDocTypes" [ngValue]="dt">
+                        {{ dt }}
+                      </option>
+                    </select>
+                  </div>
+                  <input
+                    id="payerDocId"
+                    type="text"
+                    class="form-control custom-input payer-doc-row__id"
+                    [(ngModel)]="payerDocId"
+                    (input)="onPayerDocIdInput($event)"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="12"
+                    placeholder="Ej. 87654321"
+                    autocomplete="off">
+                </div>
+              </div>
+            </div>
             <div class="pay-form-field pay-form-field--method">
               <label class="form-label fw-bold text-muted small" for="payType">Método de pago</label>
               <div class="bank-native-select">
@@ -252,7 +309,9 @@
               </div>
             </div>
             <div class="pay-form-field">
-              <label class="form-label fw-bold text-muted small" for="payBank">Banco origen</label>
+              <label class="form-label fw-bold text-muted small" for="payBank">
+                {{ isThirdPartyPayer ? 'Banco origen del pagador' : 'Banco origen' }}
+              </label>
               <div class="bank-native-select">
                 <div class="bank-native-select__value" aria-hidden="true">
                   {{ selectedBankName || 'Selecciona un banco' }}
@@ -261,7 +320,7 @@
                   id="payBank"
                   class="form-control custom-input"
                   [(ngModel)]="bankCode"
-                  aria-label="Banco origen">
+                  [attr.aria-label]="isThirdPartyPayer ? 'Banco origen del pagador' : 'Banco origen'">
                   <option [ngValue]="''">Selecciona un banco</option>
                   <option *ngFor="let b of banksVE" [ngValue]="b.code">
                     {{ b.name }} ({{ b.code }})
@@ -270,7 +329,9 @@
               </div>
             </div>
             <div class="pay-form-field">
-              <label class="form-label fw-bold text-muted small" for="payPhone">Teléfono</label>
+              <label class="form-label fw-bold text-muted small" for="payPhone">
+                {{ isThirdPartyPayer ? 'Teléfono del pagador' : 'Teléfono' }}
+              </label>
               <input
                 id="payPhone"
                 type="tel"
