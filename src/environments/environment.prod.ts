@@ -13,29 +13,29 @@ export const environment = {
     whatsappFinancingMessage: 'Hola, buen día. Quisiera aclarar dudas sobre mi financiamiento activo.',
   },
 
-  downloadMobileAppLink: 'https://docs.polizaqui.com/qa-arys.apk',
-
   stores: {
     playStoreUrl: 'https://play.google.com/store/apps/details?id=finanziamiento.arys',
     playStoreMarketUri: 'market://details?id=finanziamiento.arys',
     appStoreUrl: '',
   },
-  url_app_ventas: 'https://poliza.arys.polizaqui.com',
+
+  downloadMobileAppLink: 'https://docs.polizaqui.com/arys.apk',
+  url_app_ventas: 'https://arys.polizaqui.com',
   joinClubUrl: 'https://arys.polizaqui.com?id=257',
-  authentication: 'https://demo-auth-arys.polizaqui.com',
+  authentication: 'https://sarys-auth.polizaqui.com',
   ocrImageService: 'https://ocr-documento-qa.polizaqui.com',
   ocrFileService: 'https://adjuntar-documento-qa.polizaqui.com',
   paymentSypago: 'https://pagos-qa.arys.polizaqui.com',
   /** Backend Polizaqui (Arys-Poliza): register/payment + register/membership */
   polizaqui: {
-    baseUrl: 'https://arys-ui-service-poliza.polizaqui.com',
+    baseUrl: 'https://arys-ui-service.polizaqui.com',
     tasa: 'tasa',
     registerPayment: 'register/payment',
     registerMembership: 'register/membership',
   },
 
   sarys: {
-    url: 'https://demo-services-arys.polizaqui.com',
+    url: 'https://sarys-services.polizaqui.com',
     usuario: {
       estatus: 'sarys/post/fechetd/status',
     },
@@ -66,7 +66,7 @@ export const environment = {
   },
 
   arys:{
-    url:'https://demo-services-arys.polizaqui.com',
+    url:'https://sarys-services.polizaqui.com',
     OtherApis:{
       add_person: 'data/fecht/user/property',
       add_vehicle:'data/fecht/vehicle/user',
@@ -90,7 +90,7 @@ export const environment = {
   },
 
   meritop:{
-    url:'https://demo-services-arys.polizaqui.com',
+    url:'https://sarys-services.polizaqui.com',
     access:{
       tokenAccess:'sarys/get/meritop/token/access',
     },
@@ -111,12 +111,12 @@ export const environment = {
     },
     addData:{
       add_purchase:'data/post/fecht/purchased/user',
-      get_purchase: 'data/get/fecht/all/purchased'
+      get_purchase: 'data/get/fecht/all/purchased'  
     }
   },
 
   user:{
-    url:'https://demo-auth-arys.polizaqui.com',
+    url:'https://sarys-auth.polizaqui.com',
     data:{
       view_user: 'view/user/fechetd/user',
       edit_user: 'edit/post/user/view'
