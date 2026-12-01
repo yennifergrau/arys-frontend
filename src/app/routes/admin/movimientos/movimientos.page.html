@@ -234,141 +234,146 @@
       </div>
 
       <div class="mov-receipt-body">
-        <div class="mov-receipt-hero">
-          <div class="mov-receipt-hero__top">
-            <div class="icon-container" [class]="tx.type">
-              <i class="feather"
-                [ngClass]="{
-                  'icon-percent': tx.type === 'commission',
-                  'icon-shopping-cart': tx.type === 'purchase',
-                  'icon-dollar-sign': tx.type !== 'commission' && tx.type !== 'purchase'
-                }"></i>
+        <div class="mov-arys-receipt-card">
+          <div class="mov-arys-receipt-card__hero-head">
+            <div class="mov-arys-receipt-card__logo-wrap">
+              <img src="../../../../assets/imagenes/icon/favicon.png" alt="ARYS" />
             </div>
-            <div class="mov-receipt-hero__info">
-              <h6 class="mov-receipt-hero__type">{{ tx.merchantName || 'Movimiento' }}</h6>
-              <p class="mov-receipt-hero__date">{{ tx.date | date:'dd/MM/yyyy, hh:mm a' }}</p>
-            </div>
-            <span
-              class="mov-receipt-badge"
-              *ngIf="receiptStatusLabel(tx)"
-              [ngClass]="receiptStatusClass(tx)"
-            >
-              {{ receiptStatusLabel(tx) }}
-            </span>
+            <div class="mov-arys-receipt-card__brand">Club ARYS</div>
+            <p class="mov-arys-receipt-card__subtitle">{{ receiptTitleLabel(tx) }}</p>
           </div>
-          <p
-            class="mov-receipt-hero__amount"
-            [ngClass]="{'text-danger': tx.amount < 0, 'text-success': tx.amount >= 0}"
+
+          <div
+            class="mov-arys-receipt-card__status-circle"
+            [class.is-danger]="receiptStatusClass(tx) === 'is-danger'"
+            aria-hidden="true"
           >
-            {{ tx.amount > 0 ? '+' : '' }}{{ tx.amount | number:'1.2-2' }} {{ receiptCurrency(tx) }}
+            <i
+              class="feather"
+              [ngClass]="{
+                'icon-x': receiptStatusClass(tx) === 'is-danger',
+                'icon-shopping-bag': isConsumoReceipt(tx) && receiptStatusClass(tx) !== 'is-danger',
+                'icon-check': !isConsumoReceipt(tx) && receiptStatusClass(tx) !== 'is-danger'
+              }"
+            ></i>
+          </div>
+
+          <p
+            class="mov-arys-receipt-card__status-text"
+            [class.is-danger]="receiptStatusClass(tx) === 'is-danger'"
+          >
+            {{ receiptHeadlineStatus(tx) }}
           </p>
-        </div>
 
-        <div class="mov-receipt-panel">
-          <h6 class="mov-receipt-panel__title">Detalle</h6>
+          <h3 class="mov-arys-receipt-card__amount">
+            {{ receiptCurrency(tx) }} {{ (tx.amount < 0 ? -tx.amount : tx.amount) | number:'1.2-2' }}
+          </h3>
 
-          <div class="mov-receipt-field mov-receipt-field--stack" *ngIf="tx.reference">
-            <span class="mov-receipt-field__label">Referencia</span>
-            <span class="mov-receipt-field__value mov-receipt-field__value--ref">{{ tx.reference }}</span>
+          <div class="mov-arys-receipt-card__rows">
+            <div class="mov-arys-row" *ngIf="receiptDisplayReference(tx) || receiptPaymentLoading">
+              <span class="mov-arys-row__label">Referencia</span>
+              <strong class="mov-arys-row__val">
+                <ng-container *ngIf="!receiptPaymentLoading; else loadingRefMov">
+                  {{ receiptDisplayReference(tx) || '--' }}
+                </ng-container>
+                <ng-template #loadingRefMov>
+                  <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                </ng-template>
+              </strong>
+            </div>
+
+            <ng-container *ngIf="isPagoReceipt(tx)">
+              <div class="mov-arys-row" *ngIf="pagoOrigenTelefono || receiptPaymentLoading">
+                <span class="mov-arys-row__label">Nro de Teléfono</span>
+                <strong class="mov-arys-row__val">
+                  <ng-container *ngIf="!receiptPaymentLoading; else pagoLoadingPhone">
+                    {{ pagoOrigenTelefono || '--' }}
+                  </ng-container>
+                  <ng-template #pagoLoadingPhone>
+                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                  </ng-template>
+                </strong>
+              </div>
+
+              <div class="mov-arys-row" *ngIf="pagoOrigenBancoLabel || receiptPaymentLoading">
+                <span class="mov-arys-row__label">Banco origen</span>
+                <strong class="mov-arys-row__val">
+                  <ng-container *ngIf="!receiptPaymentLoading; else pagoLoadingBank">
+                    {{ pagoOrigenBancoLabel || '--' }}
+                  </ng-container>
+                  <ng-template #pagoLoadingBank>
+                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                  </ng-template>
+                </strong>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="isConsumoReceipt(tx)">
+              <div class="mov-arys-row">
+                <span class="mov-arys-row__label">Banco</span>
+                <strong class="mov-arys-row__val">
+                  <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingBank">
+                    {{ consumoReceiptBankLabel }}
+                  </ng-container>
+                  <ng-template #consumoLoadingBank>
+                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                  </ng-template>
+                </strong>
+              </div>
+              <div class="mov-arys-row">
+                <span class="mov-arys-row__label">Nro de Teléfono</span>
+                <strong class="mov-arys-row__val">
+                  <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingPhone">
+                    {{ consumoReceiptPhone }}
+                  </ng-container>
+                  <ng-template #consumoLoadingPhone>
+                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                  </ng-template>
+                </strong>
+              </div>
+              <div class="mov-arys-row">
+                <span class="mov-arys-row__label">RIF</span>
+                <strong class="mov-arys-row__val">
+                  <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingRif">
+                    {{ consumoReceiptRif }}
+                  </ng-container>
+                  <ng-template #consumoLoadingRif>
+                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                  </ng-template>
+                </strong>
+              </div>
+            </ng-container>
+
+            <div class="mov-arys-row" *ngIf="tx.description">
+              <span class="mov-arys-row__label">Concepto</span>
+              <strong class="mov-arys-row__val">{{ tx.description }}</strong>
+            </div>
+
+            <div class="mov-arys-row" *ngIf="showReceiptConverted(tx)">
+              <span class="mov-arys-row__label">Equivalente</span>
+              <strong class="mov-arys-row__val">USD {{ (tx.amountConverted ?? 0) | number:'1.2-2' }}</strong>
+            </div>
+
+            <div class="mov-arys-row">
+              <span class="mov-arys-row__label">Fecha y Hora</span>
+              <strong class="mov-arys-row__val">{{ formatReceiptDateTime(tx) }}</strong>
+            </div>
           </div>
 
-          <ng-container *ngIf="isPagoReceipt(tx)">
-            <div class="mov-receipt-field">
-              <span class="mov-receipt-field__label">Banco</span>
-              <span class="mov-receipt-field__value">
-                <ng-container *ngIf="!receiptPaymentLoading; else pagoLoadingBank">
-                  {{ pagoOrigenBancoLabel || '--' }}
-                </ng-container>
-                <ng-template #pagoLoadingBank>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-            <div class="mov-receipt-field">
-              <span class="mov-receipt-field__label">Teléfono</span>
-              <span class="mov-receipt-field__value">
-                <ng-container *ngIf="!receiptPaymentLoading; else pagoLoadingPhone">
-                  {{ pagoOrigenTelefono || '--' }}
-                </ng-container>
-                <ng-template #pagoLoadingPhone>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-            <div class="mov-receipt-field" *ngIf="pagoReferencia || receiptPaymentLoading">
-              <span class="mov-receipt-field__label">Referencia</span>
-              <span class="mov-receipt-field__value mov-receipt-field__value--ref">
-                <ng-container *ngIf="!receiptPaymentLoading; else pagoLoadingRef">
-                  {{ pagoReferencia || '--' }}
-                </ng-container>
-                <ng-template #pagoLoadingRef>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-          </ng-container>
-
-          <ng-container *ngIf="isConsumoReceipt(tx)">
-            <div class="mov-receipt-field">
-              <span class="mov-receipt-field__label">Banco</span>
-              <span class="mov-receipt-field__value">
-                <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingBank">
-                  {{ consumoReceiptBankLabel }}
-                </ng-container>
-                <ng-template #consumoLoadingBank>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-            <div class="mov-receipt-field">
-              <span class="mov-receipt-field__label">Teléfono</span>
-              <span class="mov-receipt-field__value">
-                <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingPhone">
-                  {{ consumoReceiptPhone }}
-                </ng-container>
-                <ng-template #consumoLoadingPhone>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-            <div class="mov-receipt-field">
-              <span class="mov-receipt-field__label">RIF</span>
-              <span class="mov-receipt-field__value">
-                <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingRif">
-                  {{ consumoReceiptRif }}
-                </ng-container>
-                <ng-template #consumoLoadingRif>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-            <div class="mov-receipt-field" *ngIf="pagoReferencia || receiptPaymentLoading">
-              <span class="mov-receipt-field__label">Referencia pago</span>
-              <span class="mov-receipt-field__value mov-receipt-field__value--ref">
-                <ng-container *ngIf="!receiptPaymentLoading; else consumoLoadingRef">
-                  {{ pagoReferencia || '--' }}
-                </ng-container>
-                <ng-template #consumoLoadingRef>
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                </ng-template>
-              </span>
-            </div>
-          </ng-container>
-
-          <div class="mov-receipt-field" *ngIf="tx.description">
-            <span class="mov-receipt-field__label">Concepto</span>
-            <span class="mov-receipt-field__value">{{ tx.description }}</span>
-          </div>
-
-          <div class="mov-receipt-field" *ngIf="showReceiptConverted(tx)">
-            <span class="mov-receipt-field__label">Monto convertido</span>
-            <span class="mov-receipt-field__value">{{ (tx.amountConverted ?? 0) | number:'1.2-2' }} USD</span>
-          </div>
+          <button
+            type="button"
+            class="mov-arys-share-btn"
+            [disabled]="sharingReceipt || receiptPaymentLoading"
+            (click)="shareSelectedReceipt()"
+          >
+            <span>Compartir</span>
+            <i class="feather icon-share-2"></i>
+          </button>
         </div>
 
         <button
           type="button"
-          class="btn btn-secondary w-100 mov-receipt-close-btn"
+          class="btn w-100 mov-receipt-close-btn"
           (click)="closeReceipt()"
         >
           Cerrar

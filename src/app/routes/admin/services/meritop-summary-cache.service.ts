@@ -15,6 +15,7 @@ export type MeritopSummaryCache = {
   limit: number;
   available: number;
   amount_used: number;
+  amount_used_converted?: number;
   cardnumber: string;
   credit_pay_before?: string;
   id: string;
@@ -55,6 +56,8 @@ export class MeritopSummaryCacheService {
       limit,
       available,
       amount_used: this.toNumber(p['amount_used'] ?? p['present_debt_amt'] ?? 0),
+      amount_used_converted:
+        p['amount_used_converted'] != null ? this.toNumber(p['amount_used_converted']) : undefined,
       cardnumber: String(p['cardnumber'] ?? ''),
       credit_pay_before: p['credit_pay_before'] != null ? String(p['credit_pay_before']) : undefined,
       id: p['id'] != null ? String(p['id']) : '',
@@ -93,6 +96,10 @@ export class MeritopSummaryCacheService {
         limit,
         available: this.toNumber(cached?.available ?? 0),
         amount_used: this.toNumber(cached?.amount_used ?? cached?.present_debt_amt ?? 0),
+        amount_used_converted:
+          cached?.amount_used_converted != null
+            ? this.toNumber(cached.amount_used_converted)
+            : undefined,
         cardnumber: String(cached?.cardnumber ?? ''),
         credit_pay_before: cached?.credit_pay_before != null ? String(cached.credit_pay_before) : undefined,
         id: cached?.id != null ? String(cached.id) : '',

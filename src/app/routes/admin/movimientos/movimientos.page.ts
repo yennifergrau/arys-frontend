@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, NavController, ViewWillEnter } from '@ionic/angular';
+import { IonicModule, NavController, ToastController, ViewWillEnter } from '@ionic/angular';
 import { MeritopService } from '../services/meritop.service';
 import { Transaction } from '../interface/meritop.interface';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
@@ -11,6 +11,7 @@ import { finalize, of, catchError, switchMap, map } from 'rxjs';
 import { DataArysService } from '../services/data-arys.service';
 import { MeritopSummaryCacheService } from '../services/meritop-summary-cache.service';
 import { resolveMeritopClientIdentity } from '../utils/meritop-identity.util';
+import { sharePaymentReceipt, ShareableReceiptRow } from '../utils/payment-receipt-share.util';
 import { TokenStoreService } from 'src/app/shared/services/token-store.service';
 import { environment } from 'src/environments/environment';
 import { openWhatsappUrl } from 'src/app/shared/utils/whatsapp.util';
@@ -28,12 +29,14 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
   private meritopCache = inject(MeritopSummaryCacheService);
   private dataArysService = inject(DataArysService);
   private navCtrl = inject(NavController);
+  private toastCtrl = inject(ToastController);
   private tokenStore = inject(TokenStoreService);
 
   public transactions: Transaction[] = [];
   public groupedTransactions: { date: string, items: Transaction[] }[] = [];
   public selectedTransaction: Transaction | null = null;
   public receiptOpen = false;
+  public sharingReceipt = false;
   public showLoading = false;
   public receiptPaymentLoading = false;
   public receiptPaymentData: any | null = null;
@@ -63,6 +66,8 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
 
   /** Bancos Venezuela (código pago móvil → nombre). */
   public readonly banksVE: Array<{ code: string; name: string }> = [
+    { code: '0001', name: 'BCV' },
+    { code: '0175', name: 'BDT (Bicentenario)' },
     { code: '0102', name: 'Banco de Venezuela' },
     { code: '0104', name: 'Venezolano de Crédito' },
     { code: '0105', name: 'Banco Mercantil' },
@@ -73,20 +78,20 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
     { code: '0134', name: 'Banesco' },
     { code: '0137', name: 'Banco Sofitasa' },
     { code: '0138', name: 'Banco Plaza' },
-    { code: '0146', name: 'Banco de la Gente Emprendedora (BANGENTE)' },
+    { code: '0146', name: 'Bangente' },
     { code: '0151', name: 'BFC Banco Fondo Común' },
     { code: '0156', name: '100% Banco' },
     { code: '0157', name: 'DelSur Banco Universal' },
     { code: '0163', name: 'Banco del Tesoro' },
     { code: '0166', name: 'Banco Agrícola de Venezuela' },
     { code: '0168', name: 'Bancrecer' },
-    { code: '0169', name: 'Mi Banco' },
+    { code: '0169', name: 'R4 / Mi Banco' },
     { code: '0171', name: 'Banco Activo' },
     { code: '0172', name: 'Bancamiga' },
     { code: '0173', name: 'Banco Internacional de Desarrollo' },
     { code: '0174', name: 'Banplus' },
-    { code: '0175', name: 'Banco Bicentenario del Pueblo' },
     { code: '0177', name: 'BANFANB' },
+    { code: '0178', name: 'N58 Banco Digital' },
     { code: '0190', name: 'Citibank' },
     { code: '0191', name: 'Banco Nacional de Crédito (BNC)' },
   ];
@@ -96,7 +101,8 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
     const raw = String(codeOrName ?? '').trim();
     if (!raw) return '';
     if (!/^\d{4}$/.test(raw)) return raw;
-    return this.banksVE.find(b => b.code === raw)?.name ?? raw;
+    const found = this.banksVE.find(b => b.code === raw);
+    return found ? `${found.code} - ${found.name}` : raw;
   }
 
   private receiptBankCode(): string {
@@ -115,12 +121,17 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
   }
 
   public get pagoOrigenTelefono(): string {
-    return String(
+    const raw = String(
       this.receiptPaymentData?.phone ??
       this.receiptPaymentData?.payment_orig?.phonenumber ??
       this.receiptPaymentData?.payment_dest?.phonenumber ??
       ''
     ).trim();
+    const digits = raw.replace(/\D/g, '');
+    if (digits.length === 11 && digits.startsWith('0')) {
+      return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+    }
+    return raw;
   }
 
   /** Recibo consumo: BD primero; si no hay registro, valores por defecto. */
@@ -840,6 +851,123 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
   public hasReceipt(tx: Transaction | null): boolean {
     if (!tx) return false;
     return tx.type !== 'commission' && !/comisi[oó]n/i.test(tx.merchantName ?? '');
+  }
+
+  public receiptTitleLabel(tx: Transaction | null): string {
+    if (!tx) return 'Recibo';
+    if (this.isPagoReceipt(tx)) return 'Recibo de Pago';
+    if (this.isConsumoReceipt(tx)) return 'Recibo de Consumo';
+    return tx.merchantName || 'Recibo de Movimiento';
+  }
+
+  public receiptHeadlineStatus(tx: Transaction | null): string {
+    if (!tx) return '';
+    const rawStatus = this.receiptStatusLabel(tx);
+    if (this.isPagoReceipt(tx)) {
+      if (!rawStatus || /exitoso|aprobado|pagado/i.test(rawStatus)) {
+        return 'Pago exitoso';
+      }
+      return rawStatus;
+    }
+    return rawStatus || (tx.merchantName ?? 'Operación registrada');
+  }
+
+  public receiptDisplayReference(tx: Transaction | null): string {
+    const fromPayment = this.pagoReferencia;
+    if (fromPayment) return fromPayment;
+    return String(tx?.reference ?? '').trim();
+  }
+
+  public formatReceiptDateTime(tx: Transaction | null): string {
+    if (!tx) return '—';
+    const d = this.parseTxDate(tx);
+    if (!d) return tx.date || '—';
+    const datePart = new Intl.DateTimeFormat('es-VE', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(d);
+    const timePart = new Intl.DateTimeFormat('es-VE', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(d);
+    return `${datePart} - ${timePart}`;
+  }
+
+  public async shareSelectedReceipt(): Promise<void> {
+    const tx = this.selectedTransaction;
+    if (!tx || this.sharingReceipt || this.receiptPaymentLoading) return;
+    this.sharingReceipt = true;
+
+    try {
+      const absAmount = Math.abs(this.toNumber(tx.amount));
+      const formattedNumber = new Intl.NumberFormat('es-VE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(absAmount);
+      const amountFormatted = `${this.receiptCurrency(tx)} ${formattedNumber}`;
+
+      const rows: ShareableReceiptRow[] = [];
+      const ref = this.receiptDisplayReference(tx);
+      if (ref) {
+        rows.push({ label: 'Referencia', value: ref });
+      }
+
+      if (this.isPagoReceipt(tx)) {
+        if (this.pagoOrigenTelefono) {
+          rows.push({ label: 'Nro de Teléfono', value: this.pagoOrigenTelefono });
+        }
+        if (this.pagoOrigenBancoLabel) {
+          rows.push({ label: 'Banco origen', value: this.pagoOrigenBancoLabel });
+        }
+      } else if (this.isConsumoReceipt(tx)) {
+        if (this.consumoReceiptBankLabel && this.consumoReceiptBankLabel !== this.consumoDefaultBankName) {
+          rows.push({ label: 'Banco', value: this.consumoReceiptBankLabel });
+        }
+        if (this.consumoReceiptPhone && this.consumoReceiptPhone !== this.consumoDefaultPhone) {
+          rows.push({ label: 'Nro de Teléfono', value: this.consumoReceiptPhone });
+        }
+        if (this.consumoReceiptRif && this.consumoReceiptRif !== this.consumoDefaultRif) {
+          rows.push({ label: 'RIF', value: this.consumoReceiptRif });
+        }
+      }
+
+      if (tx.description) {
+        rows.push({ label: 'Concepto', value: tx.description });
+      }
+      rows.push({ label: 'Fecha y Hora', value: this.formatReceiptDateTime(tx) });
+
+      const isOk = this.receiptStatusClass(tx) !== 'is-danger';
+      const outcome = await sharePaymentReceipt({
+        title: this.receiptTitleLabel(tx),
+        statusText: this.receiptHeadlineStatus(tx),
+        isSuccess: isOk,
+        amountFormatted,
+        fileNamePrefix: `recibo-arys-${ref || tx.transactionId || 'mov'}`,
+        rows,
+      });
+
+      if (outcome === 'copied') {
+        const toast = await this.toastCtrl.create({
+          message: 'Datos del recibo copiados para compartir',
+          duration: 2200,
+          color: 'success',
+          position: 'bottom',
+        });
+        await toast.present();
+      } else if (outcome === 'downloaded') {
+        const toast = await this.toastCtrl.create({
+          message: 'Imagen del recibo descargada',
+          duration: 2200,
+          color: 'success',
+          position: 'bottom',
+        });
+        await toast.present();
+      }
+    } finally {
+      this.sharingReceipt = false;
+    }
   }
 
   public contactFinancingSupport(): void {
