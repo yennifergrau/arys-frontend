@@ -219,6 +219,14 @@
     font-variant-numeric: tabular-nums;
   }
 
+  &__usd {
+    margin-top: 2px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    font-variant-numeric: tabular-nums;
+  }
+
   &__footer {
     position: relative;
     z-index: 1;
@@ -425,6 +433,15 @@
   margin: 0;
   color: #131921;
   line-height: 1.15;
+}
+
+.amount-usd {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b4600;
+  font-variant-numeric: tabular-nums;
 }
 
 .detail-list {

@@ -51,9 +51,13 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
   public dateFrom: string = '';
   public dateTo: string = '';
   public debtAmount = 0;
+  public debtConvertedAmount = 0;
   public limitAmount = 0;
+  public limitConvertedAmount = 0;
   public creditAvailableAmount = 0;
+  public creditAvailableConvertedAmount = 0;
   public minPayAmount = 0;
+  public minPayConvertedAmount = 0;
   public creditPayBefore = '';
   public cardNumber = '';
   private docId: number | null = null;
@@ -389,8 +393,11 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
       const available = this.toNumber(cached?.available ?? 0);
       if (limit <= 0) return false;
       this.limitAmount = limit;
+      this.limitConvertedAmount = this.toNumber(cached?.limit_converted ?? 0);
       this.creditAvailableAmount = available;
+      this.creditAvailableConvertedAmount = this.toNumber(cached?.available_converted ?? 0);
       this.debtAmount = this.toNumber(cached?.amount_used ?? 0);
+      this.debtConvertedAmount = this.toNumber(cached?.amount_used_converted ?? 0);
       this.minPayAmount = this.resolveMeritopMinPayment({
         amount_share_to_pay: cached?.amount_share_to_pay,
         amount_share_to_pay_converted: cached?.amount_share_to_pay_converted,
@@ -398,6 +405,7 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
         minimum_payment: cached?.minimum_payment,
         share_to_pay: cached?.share_to_pay,
       });
+      this.minPayConvertedAmount = this.toNumber(cached?.amount_share_to_pay_converted ?? 0);
       this.creditPayBefore = cached?.credit_pay_before != null ? String(cached.credit_pay_before) : '';
       this.cardNumber = cached?.cardnumber != null ? String(cached.cardnumber) : this.cardNumber;
       this.productId = cached?.id != null ? String(cached.id) : this.productId;
@@ -478,9 +486,15 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
   private applyMeritopProduct(product: any): void {
     if (!product) return;
     this.debtAmount = this.toNumber(product.amount_used ?? product.present_debt_amt ?? 0);
+    this.debtConvertedAmount = this.toNumber(
+      product.amount_used_converted ?? product.present_debt_amt_converted ?? 0
+    );
     this.limitAmount = this.toNumber(product.limit ?? 0);
+    this.limitConvertedAmount = this.toNumber(product.limit_converted ?? 0);
     this.creditAvailableAmount = this.toNumber(product.available ?? 0);
+    this.creditAvailableConvertedAmount = this.toNumber(product.available_converted ?? 0);
     this.minPayAmount = this.resolveMeritopMinPayment(product);
+    this.minPayConvertedAmount = this.toNumber(product.amount_share_to_pay_converted ?? 0);
     this.creditPayBefore = String(product.credit_pay_before ?? '');
     this.cardNumber = String(product.cardnumber ?? '');
     this.productId = String(product.id ?? '');

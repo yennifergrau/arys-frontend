@@ -178,13 +178,22 @@ export class ServiceOrderPage implements OnInit, ViewWillEnter {
   }
 
   private mapMeritopProduct(product: any): CustomerProductSummary {
+    const usedConvertedRaw = product.amount_used_converted ?? product.present_debt_amt_converted
     return {
       id: String(product.id ?? ''),
       cardnumber: String(product.cardnumber ?? ''),
       limit: this.toNumber(product.limit ?? 0),
+      limit_converted: product.limit_converted != null ? this.toNumber(product.limit_converted) : undefined,
       available: this.toNumber(product.available ?? 0),
+      available_converted:
+        product.available_converted != null ? this.toNumber(product.available_converted) : undefined,
       amount_used: this.toNumber(product.amount_used ?? product.present_debt_amt ?? 0),
+      amount_used_converted: usedConvertedRaw != null ? this.toNumber(usedConvertedRaw) : undefined,
       amount_share_to_pay: this.resolveMeritopMinPayment(product),
+      amount_share_to_pay_converted:
+        product.amount_share_to_pay_converted != null
+          ? this.toNumber(product.amount_share_to_pay_converted)
+          : undefined,
       credit_pay_before: String(product.credit_pay_before ?? ''),
     }
   }
@@ -223,12 +232,17 @@ export class ServiceOrderPage implements OnInit, ViewWillEnter {
         const limit = this.toNumber(cached?.limit ?? 0)
         const available = this.toNumber(cached?.available ?? 0)
         if (limit > 0) {
+          const usedConvertedRaw = cached?.amount_used_converted ?? cached?.present_debt_amt_converted
           this.customerProduct = {
-            id: '',
+            id: String(cached?.id ?? ''),
             cardnumber: String(cached?.cardnumber ?? ''),
             limit,
+            limit_converted: cached?.limit_converted != null ? this.toNumber(cached.limit_converted) : undefined,
             available,
+            available_converted:
+              cached?.available_converted != null ? this.toNumber(cached.available_converted) : undefined,
             amount_used: this.toNumber(cached?.amount_used ?? 0),
+            amount_used_converted: usedConvertedRaw != null ? this.toNumber(usedConvertedRaw) : undefined,
             amount_share_to_pay: this.resolveMeritopMinPayment({
               amount_share_to_pay: cached?.amount_share_to_pay,
               amount_share_to_pay_converted: cached?.amount_share_to_pay_converted,
@@ -236,6 +250,10 @@ export class ServiceOrderPage implements OnInit, ViewWillEnter {
               minimum_payment: cached?.minimum_payment,
               share_to_pay: cached?.share_to_pay,
             }),
+            amount_share_to_pay_converted:
+              cached?.amount_share_to_pay_converted != null
+                ? this.toNumber(cached.amount_share_to_pay_converted)
+                : undefined,
             credit_pay_before: String(cached?.credit_pay_before ?? ''),
           }
           this.summaryState = 'ready'

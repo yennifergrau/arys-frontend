@@ -468,6 +468,14 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
+.metric__usd {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+
 .metric__unit {
   font-family: 'Lufga', 'Noto Sans', sans-serif;
   font-size: 0.72rem;
@@ -561,6 +569,14 @@
   display: inline-flex;
   align-items: baseline;
   gap: 2px;
+}
+
+.debt__usd {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
 }
 
 .membership-card__due {

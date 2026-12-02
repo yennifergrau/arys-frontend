@@ -126,6 +126,11 @@
                                 <span class="metric__pending">{{ meritopLoading ? 'Cargando…' : '—' }}</span>
                               }
                             </div>
+                            @if (meritopReady && m.available_converted != null) {
+                              <div class="metric__usd">
+                                {{ isHidden ? '••••' : ('USD ' + formatUsd(m.available_converted)) }}
+                              </div>
+                            }
                           </div>
                           <div class="membership-card__divider" aria-hidden="true"></div>
                           <div class="metric metric--right">
@@ -139,6 +144,11 @@
                                 <span class="metric__pending">{{ meritopLoading ? 'Cargando…' : '—' }}</span>
                               }
                             </div>
+                            @if (meritopReady && m.limit_converted != null) {
+                              <div class="metric__usd">
+                                {{ isHidden ? '••••' : ('USD ' + formatUsd(m.limit_converted)) }}
+                              </div>
+                            }
                           </div>
                         </div>
 
@@ -167,6 +177,11 @@
                                   <span>{{ isHidden ? '••••••••' : (m.credit_used | formatCurrency) }}</span>
                                   <span class="metric__unit">Bs</span>
                                 </div>
+                                @if (m.credit_used_converted != null && m.credit_used_converted > 0) {
+                                  <div class="debt__usd">
+                                    {{ isHidden ? '••••' : ('USD ' + formatUsd(m.credit_used_converted)) }}
+                                  </div>
+                                }
                               </div>
                             } @else {
                               <span class="chip chip--dark-ok">

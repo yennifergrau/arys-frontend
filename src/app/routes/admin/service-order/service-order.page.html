@@ -43,6 +43,9 @@
             <span class="so-summary-card__mask">
               @if(summaryState === 'ready'){
                 Límite: {{ formatBs(displayCreditLimit) }} Bs
+                @if((customerProduct?.limit_converted ?? 0) > 0){
+                  · USD {{ formatBs(customerProduct!.limit_converted!) }}
+                }
               } @else {
                 Cupo activo
               }
@@ -61,6 +64,11 @@
                   <ion-spinner name="crescent" class="inline-spinner"></ion-spinner>
                 }
               </strong>
+              @if(summaryState === 'ready' && customerProduct && customerProduct.available_converted != null){
+                <span class="so-summary-card__usd">
+                  USD {{ formatBs(customerProduct.available_converted) }}
+                </span>
+              }
             </div>
 
             <div class="so-summary-card__divider" aria-hidden="true"></div>
@@ -76,9 +84,17 @@
                   <ion-spinner name="crescent" class="inline-spinner"></ion-spinner>
                 }
               </strong>
+              @if(summaryState === 'ready' && customerProduct && (customerProduct.amount_used_converted ?? 0) > 0){
+                <span class="so-summary-card__usd">
+                  USD {{ formatBs(customerProduct.amount_used_converted!) }}
+                </span>
+              }
               @if(summaryState === 'ready' && customerProduct){
                 <span class="so-summary-card__sub">
                   Pago mín.: {{ formatBs(customerProduct.amount_share_to_pay || 0) }} Bs
+                  @if((customerProduct.amount_share_to_pay_converted ?? 0) > 0){
+                    (USD {{ formatBs(customerProduct.amount_share_to_pay_converted!) }})
+                  }
                 </span>
               }
             </div>
@@ -146,6 +162,9 @@
                   <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
                 }
               </div>
+              @if(order.amount > 0){
+                <span class="amount-usd">USD {{ formatBs(order.amount) }}</span>
+              }
             </div>
 
             @if(activeOrderId === order.order_id){

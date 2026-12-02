@@ -1037,7 +1037,9 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
     const product = result?.products?.[0];
     if (!product) return;
     this.debtAmount = this.toNumber(product.amount_used ?? product.present_debt_amt ?? 0);
-    this.debtConvertedAmount = this.toNumber(product.amount_used_converted ?? 0);
+    this.debtConvertedAmount = this.toNumber(
+      product.amount_used_converted ?? product.present_debt_amt_converted ?? 0
+    );
     this.limitAmount = this.toNumber(product.limit ?? 0);
     this.creditAvailableAmount = this.toNumber(product.available ?? 0);
     this.cardNumber = String(product.cardnumber ?? '');

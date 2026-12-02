@@ -86,6 +86,9 @@
                     @if (hasDebt) {
                       <span class="account-badge account-badge--debt">
                         {{ debtAmount | formatCurrency }} Bs
+                        @if (debtConvertedAmount > 0) {
+                          · USD {{ debtConvertedAmount | formatCurrency }}
+                        }
                       </span>
                     } @else {
                       <span class="account-badge account-badge--ok">
@@ -130,7 +133,7 @@
                           </div>
                           <p class="account-notice__text mb-0">
                             Actualmente mantienes una deuda de financiamiento activa por
-                            <strong>{{ debtAmount | formatCurrency }} Bs</strong>.
+                            <strong>{{ debtAmount | formatCurrency }} Bs</strong>@if (debtConvertedAmount > 0) { (USD {{ debtConvertedAmount | formatCurrency }})}.
                             Para dar de baja tu cuenta en <strong>Arys</strong>, primero debes cancelar tu saldo pendiente.
                           </p>
                         </div>

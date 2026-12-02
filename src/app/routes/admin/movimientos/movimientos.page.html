@@ -58,6 +58,12 @@
                   <ion-spinner name="crescent" class="inline-spinner"></ion-spinner>
                 </ng-template>
               </strong>
+              <span
+                class="mov-summary-card__usd"
+                *ngIf="summaryReady && (creditAvailableConvertedAmount > 0 || limitConvertedAmount > 0)"
+              >
+                USD {{ creditAvailableConvertedAmount | number:'1.2-2' }}
+              </span>
             </div>
 
             <div class="mov-summary-card__divider" aria-hidden="true"></div>
@@ -72,8 +78,14 @@
                   <ion-spinner name="crescent" class="inline-spinner"></ion-spinner>
                 </ng-template>
               </strong>
+              <span class="mov-summary-card__usd" *ngIf="summaryReady && debtConvertedAmount > 0">
+                USD {{ debtConvertedAmount | number:'1.2-2' }}
+              </span>
               <span class="mov-summary-card__sub" *ngIf="summaryReady">
                 Pago mín.: {{ minPayAmount | number:'1.2-2' }} Bs
+                <ng-container *ngIf="minPayConvertedAmount > 0">
+                  (USD {{ minPayConvertedAmount | number:'1.2-2' }})
+                </ng-container>
               </span>
             </div>
           </div>
@@ -183,9 +195,14 @@
                     </div>
                   </div>
                   <div class="transaction-item__right">
-                    <span class="tx-amount font-bold" [ngClass]="{'text-danger': tx.amount < 0, 'text-success': tx.amount >= 0}">
-                      {{ tx.amount > 0 ? '+' : '' }}{{ tx.amount | number:'1.2-2' }} Bs
-                    </span>
+                    <div class="tx-amounts">
+                      <span class="tx-amount font-bold" [ngClass]="{'text-danger': tx.amount < 0, 'text-success': tx.amount >= 0}">
+                        {{ tx.amount > 0 ? '+' : '' }}{{ tx.amount | number:'1.2-2' }} Bs
+                      </span>
+                      <span class="tx-amount-usd" *ngIf="showReceiptConverted(tx)">
+                        USD {{ (tx.amountConverted ?? 0) | number:'1.2-2' }}
+                      </span>
+                    </div>
                     <i
                       class="feather icon-chevron-right tx-chevron text-muted"
                       *ngIf="hasReceipt(tx)"
