@@ -201,6 +201,26 @@ export class DashboardPage implements OnInit, ViewWillEnter {
     return this.meritopSummaryState === 'loading' || this.meritopSummaryState === 'idle';
   }
 
+  public get displayUserName(): string {
+    const raw = (this.username ?? '').toString().trim();
+    if (!raw) return 'Socio ARYS';
+    return raw
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+  }
+
+  public get userInitials(): string {
+    const raw = (this.username ?? '').toString().trim();
+    if (!raw) return 'CA';
+    const parts = raw.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0].charAt(0)}${parts[1].charAt(0)}`.toUpperCase();
+    }
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+
   public creditUsagePercent(m: { credit_limit: number; credit_used: number } | any): number {
     if (!this.meritopReady) return 0;
     const limit = Number(m?.credit_limit) || 0;

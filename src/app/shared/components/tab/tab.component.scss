@@ -1,51 +1,43 @@
+.menubar-area.footer-fixed {
+  background: linear-gradient(145deg, #1b2330 0%, #131921 100%) !important;
+  border: 1px solid rgba(255, 176, 0, 0.28) !important;
+  box-shadow:
+    0 12px 28px rgba(19, 25, 33, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset !important;
+}
+
 .menubar-area.is-logging-out {
   pointer-events: none;
   opacity: 0.6;
 }
 
-.nav-link.disabled {
-  pointer-events: none;
-}
+.nav-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.56) !important;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.12s ease;
 
-.icon-svg{
-    width: 30px !important;
-    height: 30px !important;
-    margin-right: 10px !important;
-}
-
-.tooltip {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
+  &:active {
+    transform: scale(0.93);
   }
-  
-  .tooltip:hover::after {
-    content: attr(title); /* Utiliza el atributo title para el contenido */
-    position: absolute;
-    background-color: #333;
-    color: #fff;
-    padding: 5px 8px;
-    border-radius: 4px;
-    bottom: 120%; /* Ajusta la posición del tooltip */
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    opacity: 0;
-    transition: opacity 0.2s ease-in-out;
+
+  &.item-active {
+    color: #131921 !important;
+    background: linear-gradient(145deg, #ffb000 0%, #ff9800 100%) !important;
+    box-shadow: 0 4px 14px rgba(255, 176, 0, 0.42) !important;
+  }
+
+  &.disabled {
     pointer-events: none;
-    z-index: 10;
-    opacity: 1;
   }
-  
-  .tooltip:hover::before {
-    content: "";
-    position: absolute;
-    bottom: 110%; /* Ajusta la posición de la flecha */
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px;
-    border-style: solid;
-    border-color: #333 transparent transparent transparent;
-    opacity: 1;
-  }
-  
+}
+
+.icon-svg {
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 !important;
+}

@@ -1,26 +1,251 @@
-.btn-link-active {
-  font-size: 12px;
-  color: var(--primary);
-  text-decoration: underline;
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.invalid-input {
-  border: 2px solid red !important;
+.body-bg2,
+.page-wrapper,
+.login-main {
+  background-color: #ffffff !important;
 }
 
 .body-bg2 {
-  height: 100vh;
+  min-height: 100dvh;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
+.page-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-container {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.ic-authentication-area.login-flex {
+  margin: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+}
+
+/* Logo proporcionado para vista móvil */
 .ic-authentication-area .logo-area {
-  padding-top: calc(40px + env(safe-area-inset-top, 0px));
-  padding-bottom: 20px;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) 16px 14px;
+  margin: 0 auto;
+  text-align: center;
 
   img {
-    max-width: 240px;
-    width: 100%;
+    width: min(200px, 58vw);
+    max-width: 100%;
     height: auto;
+    display: block;
+    margin: 0 auto;
   }
+}
+
+/* Cabecera luminosa con los pesos originales (sin negritas pesadas) */
+.ic-authentication-area .account-section {
+  padding: 6px 2px 10px;
+
+  .section-head {
+    margin-bottom: 22px;
+
+    .title {
+      font-family: 'Unbounded', sans-serif;
+      text-transform: none !important;
+      padding-right: 0 !important;
+      font-size: clamp(1.42rem, 6vw, 1.68rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.26;
+      color: #222222;
+      margin-bottom: 8px !important;
+    }
+
+    p {
+      font-family: 'Lufga', 'Noto Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.42;
+      color: #8a8d93;
+      margin: 0;
+    }
+  }
+}
+
+/* Píldoras de input claras y limpias */
+.ic-authentication-area .ic-form-group {
+  width: 100%;
+
+  .input-group.input-rounded {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 54px;
+    background: #ffffff;
+    border: 1.5px solid #e4e5ea;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+
+    &:focus-within {
+      border-color: #ffb000;
+      box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.14);
+    }
+
+    &:has(.invalid-input) {
+      border-color: #ef4444 !important;
+    }
+
+    .input-group-text {
+      flex: 0 0 54px;
+      width: 54px;
+      height: 52px;
+      padding: 0;
+      margin: 0;
+      border: none !important;
+      border-right: 1px solid #efefef !important;
+      border-radius: 0 !important;
+      background: #ffffff !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .input-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .form-control {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 52px;
+      border: none !important;
+      border-radius: 0 !important;
+      background: #ffffff !important;
+      padding: 12px 16px;
+      font-family: 'Lufga', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 16px !important; /* evita zoom en iOS y muestra el correo completo */
+      font-weight: 400;
+      color: #222222 !important;
+      box-shadow: none !important;
+
+      &--password {
+        padding-right: 48px;
+      }
+
+      &::placeholder {
+        color: #9ca3af;
+        font-weight: 400;
+      }
+
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+        box-shadow: 0 0 0 1000px #ffffff inset !important;
+        -webkit-text-fill-color: #222222 !important;
+        caret-color: #222222;
+        transition: background-color 9999s ease-in-out 0s;
+      }
+    }
+  }
+
+  .btn-link {
+    font-family: 'Lufga', 'Noto Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 400 !important;
+    color: #222222 !important;
+    border-bottom: 1.5px solid #222222 !important;
+    padding: 4px 0 1px;
+    margin-top: 2px;
+  }
+}
+
+.password-eye-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+
+  &:active {
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.invalid-input {
+  background-color: #ffffff !important;
+}
+
+/* Bloque inferior luminoso con colores vivos originales */
+.bottom-btn {
+  background: transparent !important;
+  padding: 20px 2px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  margin-bottom: 0 !important;
+  height: auto !important;
+  gap: 16px !important;
+
+  .btn.btn-primary {
+    min-height: 52px;
+    border-radius: 999px !important;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 400 !important;
+    color: #131921;
+    box-shadow: none;
+  }
+
+  > .title {
+    font-family: 'Lufga', 'Noto Sans', sans-serif;
+    font-size: 0.88rem !important;
+    font-weight: 400 !important;
+    color: #222222;
+    text-align: center;
+    line-height: 1.4;
+  }
+}
+
+.btn-link-active {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: underline;
+  margin-left: 3px;
 }
 
 .login-actions-group {
@@ -38,16 +263,17 @@
 }
 
 .btn-biometric {
-  flex: 0 0 56px;
-  width: 56px;
+  flex: 0 0 54px;
+  width: 54px;
   min-height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50% !important;
   background: #14171f;
   color: #ffb000;
   border: 2px solid rgba(255, 176, 0, 0.45);
-  box-shadow: 0 6px 16px rgba(20, 23, 31, 0.16);
+  box-shadow: 0 6px 16px rgba(20, 23, 31, 0.14);
   transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
   cursor: pointer;
 
@@ -68,7 +294,7 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  font-size: 12px;
+  font-size: 0.78rem;
   color: #6b7280;
   text-align: center;
 }
@@ -77,41 +303,43 @@
   background: transparent;
   border: none;
   padding: 0;
-  font-size: 12px;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #d99000;
+  color: var(--primary);
   text-decoration: underline;
   cursor: pointer;
 }
 
+/* Modal biométrico */
 .biometric-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
+  font-family: 'Lufga', 'Noto Sans', sans-serif;
   animation: biometricFadeIn 0.2s ease-out;
 }
 
 .biometric-modal-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 360px;
   background: #ffffff;
   border-radius: 24px;
-  padding: 28px 24px 22px;
+  padding: 24px 20px 20px;
   text-align: center;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
   animation: biometricSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .biometric-modal-icon {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 16px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
   border-radius: 50%;
   background: rgba(255, 176, 0, 0.14);
   border: 1.5px solid rgba(255, 176, 0, 0.35);
@@ -122,17 +350,18 @@
 }
 
 .biometric-modal-title {
-  font-size: 19px;
-  font-weight: 700;
-  color: #111827;
-  margin: 0 0 10px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 8px;
   line-height: 1.3;
 }
 
 .biometric-modal-text {
-  font-size: 14px;
+  font-size: 0.88rem;
   color: #4b5563;
-  line-height: 1.5;
+  line-height: 1.45;
   margin: 0 0 14px;
 }
 
@@ -145,24 +374,25 @@
   border-radius: 999px;
   background: #f3f4f6;
   color: #374151;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .biometric-modal-actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .biometric-modal-skip {
   width: 100%;
+  min-height: 44px;
   padding: 10px 16px;
   background: transparent;
   border: none;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 0.88rem;
   font-weight: 600;
   color: #6b7280;
   cursor: pointer;
@@ -173,6 +403,21 @@
 
   &:disabled {
     opacity: 0.5;
+  }
+}
+
+@media (max-height: 700px) {
+  .ic-authentication-area .logo-area {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: 8px;
+
+    img {
+      width: min(160px, 48vw);
+    }
+  }
+
+  .ic-authentication-area .account-section .section-head {
+    margin-bottom: 14px;
   }
 }
 

@@ -12,32 +12,33 @@
     <app-spinner />
     }
     <!-- Main Content Start -->
-    <main class="page-content space-top p-b70">
-      <div class="container p-tb10 px-2">
+    <main class="page-content space-top dash-main">
+      <div class="container dash-container">
         <div class="profile-area">
-          <div class="ic-box style-3 m-b10 dashboard-shell">
+          <div class="dashboard-shell">
             <section class="dashboard-hero" id="wa-top">
               <div class="dashboard-hero__top">
+                <div class="dashboard-hero__shimmer" aria-hidden="true"></div>
                 <div class="dashboard-hero__identity">
-                  <div class="dashboard-hero__avatar">
-                    <img
-                      src="../../../../assets/imagenes/icon/favicon.png"
-                      alt="profile-image"
-                    />
+                  <div class="dashboard-hero__avatar" aria-hidden="true">
+                    <span>{{ userInitials }}</span>
                   </div>
                   <div class="dashboard-hero__text">
-                    <div class="dashboard-hero__name">¡Hola, {{ username }}!</div>
-                    <div class="dashboard-hero__hint">
-                      ¿En que podemos ayudarte?
+                    <div class="dashboard-hero__greeting-row">
+                      <span class="dashboard-hero__greeting">¡Hola, bienvenido!</span>
+                      <span class="dashboard-hero__badge">Club ARYS</span>
                     </div>
+                    <h1 class="dashboard-hero__name">{{ displayUserName }}</h1>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   class="dashboard-hero__toggle"
+                  [class.dashboard-hero__toggle--active]="isHidden"
                   (click)="toggleVisibility($event)"
                   [attr.aria-label]="isHidden ? 'Mostrar montos' : 'Ocultar montos'"
+                  [title]="isHidden ? 'Mostrar saldos' : 'Ocultar saldos'"
                 >
                   <i class="fa-solid" [ngClass]="isHidden ? 'fa-eye-slash' : 'fa-eye'"></i>
                 </button>
@@ -47,12 +48,12 @@
                 <div class="dashboard-section__header">
                   <div class="dashboard-section__headings">
                     <div class="dashboard-section__title">Mi Membresía y Financiamiento</div>
-                    <div class="dashboard-section__subtitle">Saldos, deuda y fecha de pago.</div>
+                    <div class="dashboard-section__subtitle">Disponible, deuda y fecha límite de pago.</div>
                   </div>
                   <div class="dashboard-section__actions">
                     <button
                       type="button"
-                      class="btn-help-circle"
+                      class="dash-icon-pill"
                       (click)="contactFinancingSupport()"
                       title="¿Dudas sobre tu financiamiento activo? WhatsApp: +58 424-2318020"
                       aria-label="Ayuda sobre financiamiento activo"
@@ -62,7 +63,7 @@
                     @if (hasMultipleMemberships) {
                       <button
                         type="button"
-                        class="dashboard-section__switch-btn"
+                        class="dash-icon-pill dash-icon-pill--navy"
                         (click)="cambiarMembresia()"
                         title="Cambiar membresía"
                         aria-label="Cambiar membresía"
@@ -76,9 +77,21 @@
                 <ul class="membership-grid">
                   @for(m of membershipList; track m.id_master) {
                     <li class="membership-card" [class.membership-card--no-credit]="!m.has_credit">
+                      @if(m.has_credit) {
+                        <div class="membership-card__accent" aria-hidden="true"></div>
+                        <div class="membership-card__pattern" aria-hidden="true"></div>
+                      }
+
                       <div class="membership-card__header">
                         <div class="membership-card__icon">
-                          <i class="fa-solid fa-wallet"></i>
+                          @if (m.has_credit) {
+                            <img
+                              src="../../../../assets/imagenes/icon/favicon.png"
+                              alt="ARYS"
+                            />
+                          } @else {
+                            <i class="fa-solid fa-wallet"></i>
+                          }
                         </div>
                         <div class="membership-card__meta">
                           <div class="membership-card__top">
@@ -92,7 +105,7 @@
                           </div>
                           <div class="membership-card__chip d-flex align-items-center gap-2 flex-wrap">
                             @if(m.has_credit) {
-                              <span class="chip chip--success">Cupo activo</span>
+                              <span class="chip chip--dark-gold">Cupo activo</span>
                             } @else {
                               <span class="chip chip--warning">Sin cupo</span>
                             }
@@ -103,24 +116,25 @@
                       @if(m.has_credit) {
                         <div class="membership-card__metrics">
                           <div class="metric">
-                            <div class="metric__label">Disponible</div>
-                            <div class="metric__value metric__value--accent">
+                            <div class="metric__label">Disponible (Bs.)</div>
+                            <div class="metric__value metric__value--gold">
                               @if (isHidden) {
-                                ********
+                                ••••••••
                               } @else if (meritopReady) {
-                                <span>{{ m.available_amount | formatCurrency }}</span> <span class="metric__unit">Bs</span>
+                                <span>{{ m.available_amount | formatCurrency }}</span>
                               } @else {
                                 <span class="metric__pending">{{ meritopLoading ? 'Cargando…' : '—' }}</span>
                               }
                             </div>
                           </div>
+                          <div class="membership-card__divider" aria-hidden="true"></div>
                           <div class="metric metric--right">
-                            <div class="metric__label">Límite</div>
+                            <div class="metric__label">Límite (Bs.)</div>
                             <div class="metric__value">
                               @if (isHidden) {
-                                ********
+                                ••••••••
                               } @else if (meritopReady) {
-                                <span>{{ m.credit_limit | formatCurrency }}</span> <span class="metric__unit">Bs</span>
+                                <span>{{ m.credit_limit | formatCurrency }}</span>
                               } @else {
                                 <span class="metric__pending">{{ meritopLoading ? 'Cargando…' : '—' }}</span>
                               }
@@ -131,7 +145,7 @@
                         @if (meritopReady) {
                           <div class="membership-card__progress" [attr.aria-label]="'Uso de financiamiento ' + creditUsagePercent(m) + '%'" role="img">
                             <div class="membership-card__progressTop">
-                              <div class="membership-card__progressLabel">Uso</div>
+                              <div class="membership-card__progressLabel">Uso del cupo</div>
                               <div class="membership-card__progressValue">{{ creditUsagePercent(m) }}%</div>
                             </div>
                             <div class="membership-card__bar">
@@ -143,30 +157,31 @@
                         <div class="membership-card__footer">
                           <div class="membership-card__status">
                             @if(!meritopReady) {
-                              <span class="chip chip--warning">
+                              <span class="chip chip--dark-muted">
                                 {{ meritopLoading ? 'Cargando saldo…' : 'Saldo no disponible' }}
                               </span>
                             } @else if(m.credit_used > 0) {
                               <div class="debt">
-                                <div class="debt__label">Deuda</div>
+                                <div class="debt__label">Deuda total</div>
                                 <div class="debt__value">
-                                  <span>{{ isHidden ? '********' : (m.credit_used | formatCurrency) }}</span>
+                                  <span>{{ isHidden ? '••••••••' : (m.credit_used | formatCurrency) }}</span>
                                   <span class="metric__unit">Bs</span>
                                 </div>
                               </div>
                             } @else {
-                              <span class="chip chip--ok">
+                              <span class="chip chip--dark-ok">
                                 <i class="fa-solid fa-check-circle me-1"></i> Al día
                               </span>
                             }
                           </div>
                           <div class="membership-card__due">
                             <div class="metric__label">{{ payBeforeLabel(m) }}</div>
-                            <div class="membership-card__dueDate">
+                            <div class="membership-card__duePill">
+                              <i class="feather icon-calendar"></i>
                               @if (meritopReady) {
-                                {{ formatCreditPayBefore(m.credit_pay_before) }}
+                                <span>{{ formatCreditPayBefore(m.credit_pay_before) }}</span>
                               } @else {
-                                —
+                                <span>—</span>
                               }
                             </div>
                           </div>
@@ -175,10 +190,11 @@
                         @if(meritopReady && m.credit_used > 0) {
                           <button
                             type="button"
-                            class="btn btn-success w-100 membership-card__cta"
+                            class="btn-arys-cta w-100 membership-card__cta"
                             (click)="pagarCredito(m)"
                           >
-                            Pagar
+                            <i class="feather icon-credit-card me-2"></i>
+                            <span>Pagar deuda</span>
                           </button>
                         }
                       } @else {
@@ -187,16 +203,16 @@
                         </div>
                         <button
                           type="button"
-                          class="btn btn-outline-primary w-100 membership-card__cta"
+                          class="btn-arys-cta w-100 membership-card__cta"
                           (click)="solicitarCredito(m)"
                         >
                           <i class="fa-solid fa-plus me-2"></i>
-                          Abrir cupo de financiamiento
+                          <span>Abrir cupo de financiamiento</span>
                         </button>
                       }
                     </li>
                   } @empty {
-                    <li class="membership-card membership-card--empty">
+                    <li class="membership-card membership-card--no-credit membership-card--empty">
                       <div class="membership-card__empty">
                         No se encontraron membresías. Vuelve a iniciar sesión si acabas de registrar tu póliza.
                       </div>
@@ -206,11 +222,12 @@
               </section>
 
               <div class="dashboard-actions">
+                <div class="dashboard-actions__shimmer" aria-hidden="true"></div>
                 <div class="dashboard-actions__title">
                   <span class="dashboard-actions__titleIcon">
                     <i class="fa-brands fa-whatsapp"></i>
                   </span>
-                  Solicitar un servicio
+                  <span>Solicitar un servicio</span>
                 </div>
 
                 <div class="dashboard-actions__micro">
@@ -380,11 +397,11 @@
                     @if (waCanSend) {
                       <button
                         type="button"
-                        class="btn btn-success w-100 wa-send"
+                        class="btn-arys-cta w-100 wa-send"
                         (click)="sendWhatsappFromDashboard()"
                       >
                         <i class="fa-brands fa-whatsapp me-2"></i>
-                        Enviar solicitud
+                        <span>Enviar solicitud</span>
                       </button>
                     }
                   </div>

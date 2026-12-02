@@ -1,8 +1,8 @@
-<div class="body-bg2 overflow-auto">
+<div class="body-bg2">
   <div class="page-wrapper">
-    <main class="page-content">
-      <div class="container pt-0 overflow-hidden">
-        <div class="ic-authentication-area ic-flex-box">
+    <main class="page-content register-main">
+      <div class="container pt-0 register-container">
+        <div class="ic-authentication-area ic-flex-box register-flex">
           <!-- Top Area  -->
           <a class="text-link font-w300 text-underline text-end p-3"></a>
           <!-- Top Area  -->
@@ -116,8 +116,8 @@
                     </svg>
                   </div>
                 </div>
-                <div>
-                  <select id="prefix" name="prefix" formControlName="prefix">
+                <div class="prefix-select-wrap">
+                  <select id="prefix" name="prefix" formControlName="prefix" aria-label="Tipo de documento">
                     <option value="V">V</option>
                     <option value="E">E</option>
                     <option value="J">J</option>
@@ -311,20 +311,21 @@
                 </div>
                 <input
                   [ngClass]="{'invalid-input': passwordControl.invalid && (passwordControl.dirty || passwordControl.touched)}"
-                  autocomplete="current-password"
+                  autocomplete="new-password"
                   type="password"
                   [type]="showPassword ? 'text' : 'password'"
                   formControlName="password"
-                  class="form-control"
-                  placeholder="Password"
+                  class="form-control form-control--password"
+                  placeholder="Contraseña"
                 />
-                <i 
-                  class="fa position-absolute top-50 end-0 translate-middle-y me-3" 
-                  [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" 
-                  aria-hidden="true"
-                  style="cursor: pointer;"
+                <button
+                  type="button"
+                  class="password-eye-btn"
                   (click)="cambiarShowPassword()"
-                ></i>
+                  [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                >
+                  <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"></i>
+                </button>
               </div>
               <div
                 class="error-messages"

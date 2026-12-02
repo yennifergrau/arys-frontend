@@ -1,9 +1,9 @@
 <div class="body-bg2">
   <div class="page-wrapper">
     <!-- Main Content Start  -->
-    <main class="page-content">
-      <div class="container pt-0 overflow-hidden">
-        <div class="ic-authentication-area ic-flex-box">
+    <main class="page-content login-main">
+      <div class="container pt-0 login-container">
+        <div class="ic-authentication-area ic-flex-box login-flex">
           <div class="logo-area">
             <img src="assets/imagenes/icon/logo.png" alt="Arys" />
           </div>
@@ -85,16 +85,17 @@
                   [type]="showPassword ? 'text' : 'password'"
                   autocomplete="current-password"
                   formControlName="password"
-                  class="form-control"
+                  class="form-control form-control--password"
                   placeholder="Contraseña"
                 />
-                <i
-                  class="fa position-absolute top-50 end-0 translate-middle-y me-3"
-                  [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
-                  aria-hidden="true"
-                  style="cursor: pointer;"
+                <button
+                  type="button"
+                  class="password-eye-btn"
                   (click)="cambiarShowPassword()"
-                ></i>
+                  [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                >
+                  <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"></i>
+                </button>
               </div>
               <a
                 [routerLink]="['/forgot-password']"
