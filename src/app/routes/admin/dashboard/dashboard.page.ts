@@ -61,8 +61,11 @@ type QuickChip = { label: string; value: string };
 
 type MeritopSummary = {
   available: number;
+  available_converted?: number;
   limit: number;
+  limit_converted?: number;
   amount_used: number;
+  amount_used_converted?: number;
   cardnumber: string;
   credit_pay_before?: string;
 };
@@ -201,6 +204,26 @@ export class DashboardPage implements OnInit, ViewWillEnter {
     return this.meritopSummaryState === 'loading' || this.meritopSummaryState === 'idle';
   }
 
+  public get displayUserName(): string {
+    const raw = (this.username ?? '').toString().trim();
+    if (!raw) return 'Socio ARYS';
+    return raw
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+  }
+
+  public get userInitials(): string {
+    const raw = (this.username ?? '').toString().trim();
+    if (!raw) return 'CA';
+    const parts = raw.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0].charAt(0)}${parts[1].charAt(0)}`.toUpperCase();
+    }
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+
   public creditUsagePercent(m: { credit_limit: number; credit_used: number } | any): number {
     if (!this.meritopReady) return 0;
     const limit = Number(m?.credit_limit) || 0;
@@ -223,14 +246,25 @@ export class DashboardPage implements OnInit, ViewWillEnter {
     return Number.isFinite(parsed) ? parsed : 0;
   }
 
+  public formatUsd(value: number | null | undefined): string {
+    const safe = this.toNumber(value ?? 0);
+    return new Intl.NumberFormat('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(safe);
+  }
+
   /** Filas listas para la vista (API `get_membership` → credit_limit / credit_available). */
   get membershipList(): Array<{
     id_master: number;
     name: string;
     plan_label?: string;
     available_amount: number;
+    available_converted?: number;
     credit_limit: number;
+    limit_converted?: number;
     credit_used: number;
+    credit_used_converted?: number;
     has_credit: boolean;
     credit_pay_before?: string;
   }> {
@@ -241,6 +275,9 @@ export class DashboardPage implements OnInit, ViewWillEnter {
       let limit = this.toNumber(row.credit_limit);
       let available = this.toNumber(row.credit_available);
       let creditUsed = this.toNumber(row.credit_used);
+      let limitConverted: number | undefined;
+      let availableConverted: number | undefined;
+      let creditUsedConverted: number | undefined;
       let creditPayBefore: string | undefined = row?.credit_pay_before != null ? String(row.credit_pay_before) : undefined;
 
       // Si Meritop respondió bien, preferimos esos montos (evita mostrar 300 “fijo” de ARYS).
@@ -252,6 +289,9 @@ export class DashboardPage implements OnInit, ViewWillEnter {
         limit = this.meritopProduct.limit;
         available = this.meritopProduct.available;
         creditUsed = this.meritopProduct.amount_used;
+        limitConverted = this.meritopProduct.limit_converted;
+        availableConverted = this.meritopProduct.available_converted;
+        creditUsedConverted = this.meritopProduct.amount_used_converted;
         if (this.meritopProduct.credit_pay_before) {
           creditPayBefore = this.meritopProduct.credit_pay_before;
         }
@@ -289,8 +329,11 @@ export class DashboardPage implements OnInit, ViewWillEnter {
         name: label,
         plan_label,
         available_amount: available,
+        available_converted: availableConverted,
         credit_limit: limit,
+        limit_converted: limitConverted,
         credit_used: creditUsed,
+        credit_used_converted: creditUsedConverted,
         has_credit: hasCredit,
         credit_pay_before: creditPayBefore,
       };
@@ -834,10 +877,15 @@ export class DashboardPage implements OnInit, ViewWillEnter {
     const limit = this.toNumber(product.limit ?? 0);
     const available = this.toNumber(product.available ?? 0);
     const amount_used = this.toNumber(product.amount_used ?? product.present_debt_amt ?? 0);
+    const usedConvertedRaw = product.amount_used_converted ?? product.present_debt_amt_converted;
     this.meritopProduct = {
       limit,
+      limit_converted: product.limit_converted != null ? this.toNumber(product.limit_converted) : undefined,
       available,
+      available_converted:
+        product.available_converted != null ? this.toNumber(product.available_converted) : undefined,
       amount_used,
+      amount_used_converted: usedConvertedRaw != null ? this.toNumber(usedConvertedRaw) : undefined,
       cardnumber: String(product.cardnumber ?? ''),
       credit_pay_before: product.credit_pay_before != null ? String(product.credit_pay_before) : undefined,
     };
@@ -854,8 +902,11 @@ export class DashboardPage implements OnInit, ViewWillEnter {
       if (limit <= 0) return false;
       this.meritopProduct = {
         limit,
+        limit_converted: cached?.limit_converted,
         available,
+        available_converted: cached?.available_converted,
         amount_used: this.toNumber(cached?.amount_used ?? 0),
+        amount_used_converted: cached?.amount_used_converted,
         cardnumber: String(cached?.cardnumber ?? ''),
         credit_pay_before: cached?.credit_pay_before != null ? String(cached.credit_pay_before) : undefined,
       };

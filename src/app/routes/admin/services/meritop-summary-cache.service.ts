@@ -13,8 +13,11 @@ export const PENDING_ORDERS_CACHE_KEY = 'pending_orders_v1';
 
 export type MeritopSummaryCache = {
   limit: number;
+  limit_converted?: number;
   available: number;
+  available_converted?: number;
   amount_used: number;
+  amount_used_converted?: number;
   cardnumber: string;
   credit_pay_before?: string;
   id: string;
@@ -51,10 +54,15 @@ export class MeritopSummaryCacheService {
     const limit = this.toNumber(p['limit'] ?? 0);
     const available = this.toNumber(p['available'] ?? 0);
     if (limit <= 0) return null;
+    const usedConvertedRaw = p['amount_used_converted'] ?? p['present_debt_amt_converted'];
     return {
       limit,
+      limit_converted: p['limit_converted'] != null ? this.toNumber(p['limit_converted']) : undefined,
       available,
+      available_converted:
+        p['available_converted'] != null ? this.toNumber(p['available_converted']) : undefined,
       amount_used: this.toNumber(p['amount_used'] ?? p['present_debt_amt'] ?? 0),
+      amount_used_converted: usedConvertedRaw != null ? this.toNumber(usedConvertedRaw) : undefined,
       cardnumber: String(p['cardnumber'] ?? ''),
       credit_pay_before: p['credit_pay_before'] != null ? String(p['credit_pay_before']) : undefined,
       id: p['id'] != null ? String(p['id']) : '',
@@ -89,10 +97,16 @@ export class MeritopSummaryCacheService {
       const cached = JSON.parse(raw);
       const limit = this.toNumber(cached?.limit ?? 0);
       if (limit <= 0) return null;
+      const usedConvertedRaw = cached?.amount_used_converted ?? cached?.present_debt_amt_converted;
       return {
         limit,
+        limit_converted:
+          cached?.limit_converted != null ? this.toNumber(cached.limit_converted) : undefined,
         available: this.toNumber(cached?.available ?? 0),
+        available_converted:
+          cached?.available_converted != null ? this.toNumber(cached.available_converted) : undefined,
         amount_used: this.toNumber(cached?.amount_used ?? cached?.present_debt_amt ?? 0),
+        amount_used_converted: usedConvertedRaw != null ? this.toNumber(usedConvertedRaw) : undefined,
         cardnumber: String(cached?.cardnumber ?? ''),
         credit_pay_before: cached?.credit_pay_before != null ? String(cached.credit_pay_before) : undefined,
         id: cached?.id != null ? String(cached.id) : '',
@@ -141,7 +155,7 @@ export class MeritopSummaryCacheService {
       return of(null);
     }
     const payload = {
-      bank: '94932663-923d-48a3-b13a-6b0bea8f3608',
+      bank: 'BAA600D1-4826-483A-8A49-81C92D6F9DBD',
       channel: 'eea602fb-749e-460a-9805-9f993fc0036a',
       terminal: '0',
       ip: '127.0.0.1',

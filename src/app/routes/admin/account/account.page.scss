@@ -1,43 +1,100 @@
+/* Mi Cuenta Club ARYS — Sistema visual unificado (Navy #131921 + Ámbar Dorado #ffb000) */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page-wrapper {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 176, 0, 0.14) 0%, rgba(255, 176, 0, 0) 42%),
+    #f6f6f7;
+  min-height: 100%;
+}
+
+.acc-main {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.acc-container {
+  padding: 12px 12px 16px;
+  font-family: 'Lufga', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 .account-shell {
-  background: var(--bg-white);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 15px;
-  overflow: hidden;
+  background: transparent;
+  border: none;
 }
 
 .account-hero {
-  padding: 12px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255, 176, 0, 0.12), rgba(255, 255, 255, 0));
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0;
+  background: transparent;
+  border: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
+}
+
+/* ==========================================================================
+   Tarjeta oscura/dorada del Titular Club ARYS
+   ========================================================================== */
+.account-profile-card {
+  position: relative;
   overflow: hidden;
+  background: linear-gradient(145deg, #1d2633 0%, #131921 58%, #0c1016 100%);
+  border: 1px solid rgba(255, 176, 0, 0.35);
+  border-radius: 20px;
+  padding: 18px 16px;
+  color: #ffffff;
+  box-shadow:
+    0 12px 28px rgba(19, 25, 33, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+
+  &__accent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffb000 0%, #f36a21 50%, #ffb000 100%);
+  }
+
+  &__pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(255, 176, 0, 0.26), transparent 40%),
+      repeating-radial-gradient(circle at -10% 120%, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 14px);
+    pointer-events: none;
+  }
 }
 
 .account-profile {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 4px 2px;
+  gap: 13px;
   min-width: 0;
 }
 
 .account-profile__avatar {
   width: 52px;
   height: 52px;
-  border-radius: 14px;
-  background: var(--bg-white);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 15px;
+  background: #ffffff;
+  border: 2px solid rgba(255, 176, 0, 0.5);
   display: grid;
   place-items: center;
+  padding: 6px;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 
   img {
-    width: 36px;
-    height: 36px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
   }
 }
@@ -48,51 +105,64 @@
 }
 
 .account-profile__kicker {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--body-color);
-  opacity: 0.68;
+  color: #ffb000;
 }
 
 .account-profile__name {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--title);
-  line-height: 1.2;
+  font-family: 'Lufga', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.24;
   margin-top: 2px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-break: break-word;
 }
 
 .account-profile__email {
-  font-size: 12px;
-  color: var(--body-color);
-  opacity: 0.75;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
   margin-top: 2px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* ==========================================================================
+   Tarjetas de información y privacidad
+   ========================================================================== */
 .account-card {
+  position: relative;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  background: var(--bg-white);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 15px;
-  padding: 12px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border: 1px solid rgba(255, 149, 0, 0.26);
+  border-radius: 20px;
+  padding: 16px 15px;
+  box-shadow: 0 8px 24px rgba(19, 25, 33, 0.06);
   overflow: hidden;
+
+  &__shimmer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffb000 0%, #f36a21 50%, #ffb000 100%);
+  }
 }
 
 .account-card__header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   margin-bottom: 12px;
   min-width: 0;
   flex: 1;
@@ -104,32 +174,39 @@
 }
 
 .account-card__icon {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
-  background: rgba(255, 176, 0, 0.14);
-  border: 1px solid rgba(255, 176, 0, 0.24);
-  color: #5c3800;
+  background: linear-gradient(145deg, rgba(255, 176, 0, 0.24), rgba(243, 106, 33, 0.14));
+  border: 1px solid rgba(255, 149, 0, 0.35);
+  color: #b84c00;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 
   i {
-    font-size: 15px;
+    font-size: 1rem;
+  }
+
+  &--navy {
+    background: #131921;
+    border-color: #131921;
+    color: #ffb000;
   }
 }
 
 .account-card__title {
-  font-size: 13.5px;
-  font-weight: 900;
-  color: var(--title);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #131921;
   line-height: 1.25;
 }
 
 .account-card__subtitle {
-  font-size: 11.5px;
-  color: var(--body-color);
-  opacity: 0.72;
+  font-size: 0.78rem;
+  color: #6a6a74;
   margin-top: 2px;
   line-height: 1.3;
 }
@@ -137,11 +214,10 @@
 .account-info-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(17, 24, 39, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: #f9f9fb;
+  border: 1px solid #ececf2;
   min-width: 0;
 }
 
@@ -149,56 +225,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 5px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ededf3;
   min-width: 0;
 
   &:last-child {
     border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  &:first-child {
-    padding-top: 0;
   }
 }
 
 .account-info-row__label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: rgba(17, 24, 39, 0.62);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
   flex-shrink: 0;
 }
 
 .account-info-row__value {
-  font-size: 12px;
+  font-size: 0.88rem;
   font-weight: 800;
-  color: var(--title);
+  color: #131921;
   text-align: right;
-  white-space: nowrap;
+  word-break: break-word;
 }
 
 .account-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 0.76rem;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .account-badge--debt {
   background: #fff3c8;
-  border: 1px solid rgba(179, 116, 0, 0.28);
-  color: #8d6200;
+  border: 1px solid rgba(255, 149, 0, 0.45);
+  color: #7a4b00;
 }
 
 .account-badge--ok {
-  background: rgba(19, 25, 33, 0.06);
-  border: 1px solid rgba(19, 25, 33, 0.12);
-  color: var(--secondary);
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: #15803d;
 }
 
 .account-delete-trigger {
@@ -211,51 +282,58 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  cursor: pointer;
 }
 
 .account-delete-trigger__chevron {
-  font-size: 13px;
-  color: rgba(17, 24, 39, 0.55);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(19, 25, 33, 0.06);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: #131921;
   flex-shrink: 0;
 }
 
 .account-delete-body {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid #ededf3;
 }
 
 .account-notice {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(255, 176, 0, 0.10);
-  border: 1px solid rgba(255, 149, 0, 0.25);
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 176, 0, 0.1);
+  border: 1px solid rgba(255, 149, 0, 0.28);
 }
 
 .account-notice--blocked {
-  background: #fff3c8;
-  border-color: rgba(179, 116, 0, 0.34);
+  background: #fff8e6;
+  border-color: rgba(243, 106, 33, 0.38);
 }
 
 .account-notice__title {
-  font-size: 12.5px;
-  font-weight: 900;
-  color: #8d6200;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #8f3900;
   margin-bottom: 4px;
 }
 
 .account-notice__text {
-  font-size: 12.5px;
-  color: var(--title);
-  line-height: 1.4;
+  font-size: 0.82rem;
+  color: #1f2937;
+  line-height: 1.45;
   margin: 0 0 8px;
 }
 
 .account-notice__list {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
-  color: rgba(17, 24, 39, 0.78);
+  font-size: 0.8rem;
+  color: #4b5563;
   line-height: 1.4;
 
   li + li {
@@ -265,16 +343,18 @@
 
 .account-reasons {
   margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(17, 24, 39, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 12px;
+  border-radius: 14px;
+  background: #f9f9fb;
+  border: 1px solid #ececf2;
 }
 
 .account-reasons__label {
-  font-size: 12px;
-  font-weight: 900;
-  color: rgba(17, 24, 39, 0.74);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5c5c66;
 }
 
 .account-reasons__chips {
@@ -285,20 +365,21 @@
 }
 
 .account-chip {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: var(--bg-white);
+  border: 1.5px solid #dcdde6;
+  background: #ffffff;
   border-radius: 999px;
-  padding: 7px 11px;
-  font-size: 12px;
-  font-weight: 900;
-  color: rgba(17, 24, 39, 0.75);
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #131921;
+  cursor: pointer;
 }
 
 .account-chip--selected {
-  border-color: rgba(255, 149, 0, 0.65);
-  background: linear-gradient(165deg, rgba(255, 210, 150, 0.45) 0%, rgba(255, 176, 0, 0.16) 45%, #fff 100%);
-  color: #5c3800;
-  box-shadow: 0 6px 14px rgba(255, 149, 0, 0.16);
+  border-color: #131921;
+  background: #131921;
+  color: #ffb000;
 }
 
 .account-actions {
@@ -315,33 +396,40 @@
 }
 
 .account-btn-secondary {
-  border-radius: 12px;
+  min-height: 46px;
+  border-radius: 13px;
   padding: 11px 12px;
-  font-size: 12.5px;
-  font-weight: 900;
-  background: rgba(17, 24, 39, 0.05);
-  color: var(--title);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: #f3f4f7;
+  color: #131921;
+  border: 1.5px solid #d5d6de;
 }
 
 .account-btn-primary {
-  border-radius: 12px;
+  min-height: 46px;
+  border-radius: 13px;
   padding: 11px 12px;
-  font-size: 12.5px;
-  font-weight: 900;
-  background: linear-gradient(180deg, #ffc42d 0%, #ffb000 45%, #e09600 100%) !important;
-  border: 1px solid rgba(19, 25, 33, 0.12) !important;
-  color: var(--secondary) !important;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffb000 0%, #ff9800 100%) !important;
+  border: 2px solid #131921 !important;
+  color: #131921 !important;
+  box-shadow: 0 6px 16px rgba(255, 176, 0, 0.25);
 }
 
 .account-btn-danger {
-  border-radius: 12px;
+  min-height: 46px;
+  border-radius: 13px;
   padding: 11px 12px;
-  font-size: 12.5px;
-  font-weight: 900;
-  background: var(--secondary);
-  color: #ffffff;
-  border: 1px solid rgba(19, 25, 33, 0.2);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: #131921;
+  color: #ffb000;
+  border: 2px solid #131921;
 }
 
 .account-done__header {
@@ -351,25 +439,26 @@
 }
 
 .account-done__badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #ffb000 0%, #f08800 100%);
-  color: #fff;
+  background: #131921;
+  color: #ffb000;
   flex-shrink: 0;
 }
 
 .account-done__title {
-  font-size: 13.5px;
-  font-weight: 900;
-  color: var(--title);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #131921;
 }
 
 .account-done__sub {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--body-color);
-  opacity: 0.8;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: #5c5c66;
+  line-height: 1.4;
 }

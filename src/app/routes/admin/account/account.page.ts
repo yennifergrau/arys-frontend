@@ -58,6 +58,7 @@ export class AccountPage implements OnInit {
 
   public hasCredit = false;
   public debtAmount = 0;
+  public debtConvertedAmount = 0;
   public activeMembership: any = null;
 
   // Eliminación de cuenta
@@ -153,6 +154,7 @@ export class AccountPage implements OnInit {
     if (cachedMeritop && this.toNumber(cachedMeritop.limit) > 0) {
       this.hasCredit = true;
       this.debtAmount = Math.max(0, this.toNumber(cachedMeritop.amount_used));
+      this.debtConvertedAmount = Math.max(0, this.toNumber(cachedMeritop.amount_used_converted ?? 0));
     }
 
     const stored = sessionStorage.getItem('id_member');
@@ -223,9 +225,13 @@ export class AccountPage implements OnInit {
           this.meritopCache.persistFromProduct(product);
           const limit = this.toNumber(product.limit ?? 0);
           const used = this.toNumber(product.amount_used ?? product.present_debt_amt ?? 0);
+          const usedConverted = this.toNumber(
+            product.amount_used_converted ?? product.present_debt_amt_converted ?? 0
+          );
           if (limit > 0) {
             this.hasCredit = true;
             this.debtAmount = Math.max(0, used);
+            this.debtConvertedAmount = Math.max(0, usedConverted);
           }
         }
         this.showLoading = false;

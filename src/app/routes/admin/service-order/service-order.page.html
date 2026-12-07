@@ -8,137 +8,140 @@
     <header class="header header-fixed style-1">
       <div class="header-content">
         <div class="left-content">
-          <a [routerLink]="['/admin/dashboard/sarys']" class="back-btn ic-icon icon-sm">
+          <a [routerLink]="['/admin/dashboard/sarys']" class="back-btn ic-icon icon-sm" aria-label="Volver al inicio">
             <i class="feather icon-arrow-left"></i>
           </a>
         </div>
         <div class="mid-content">
-          <h5 class="title">Ordenes de Servicio</h5>
+          <h5 class="title">Órdenes</h5>
         </div>
       </div>
     </header>
 
-    <main class="page-content space-top">
-      <div class="container p-2">
+    <main class="page-content space-top so-main">
+      <div class="container so-container">
 
-        <div class="top-row">
-          <div class="hello">
-            <h1>Ordenes de servicio</h1>
-            <p>Gestiona los pagos de tus proveedores con financiamiento ARYS.</p>
+        <div class="arys-top-bar">
+          <div class="arys-top-bar__titles">
+            <h1 class="arys-top-bar__title">Órdenes de servicio</h1>
+            <p class="arys-top-bar__sub">Gestiona pagos a proveedores con tu cupo ARYS.</p>
           </div>
-          <div class="chip">{{ pendingOrders.length }} pendientes</div>
+          <span class="arys-step-chip">{{ pendingOrders.length }} pendientes</span>
         </div>
 
-        <div class="credit-card">
-          <div class="card-graphic"></div>
-          <div class="card-inner">
-            <div class="card-head">
-              <div class="card-mini">Club ARYS</div>
-            </div>
+        <section class="so-summary-card" aria-label="Resumen de financiamiento Club ARYS">
+          <div class="so-summary-card__accent" aria-hidden="true"></div>
+          <div class="so-summary-card__pattern" aria-hidden="true"></div>
 
-            <div class="card-center">
-              <div class="card-logo">
-                <img
-                  src="../../../../assets/imagenes/icon/logo.png"
-                  alt="Arys"
-                />
+          <div class="so-summary-card__brand-row">
+            <div class="so-summary-card__brand-left">
+              <div class="so-summary-card__logo-badge">
+                <img src="../../../../assets/imagenes/icon/favicon.png" alt="ARYS" />
               </div>
-              <div class="card-title-center">Ordenes y pagos</div>
+              <span class="so-summary-card__club">Club ARYS</span>
             </div>
-
-            <div class="card-footer">
-              <span>Ordenes: {{ pendingOrders.length }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="summary-grid">
-          <div class="summary-col">
-            <div class="metric-box">
-              <div class="label">Disponible</div>
-              <div class="value big">
-                @if(summaryState === 'ready'){
-                  {{ formatBs(displayCreditAvailable) }} Bs
-                } @else if(summaryState === 'fallback'){
-                  <span class="text-muted">—</span>
-                } @else {
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
+            <span class="so-summary-card__mask">
+              @if(summaryState === 'ready'){
+                Límite: {{ formatBs(displayCreditLimit) }} Bs
+                @if((customerProduct?.limit_converted ?? 0) > 0){
+                  · USD {{ formatBs(customerProduct!.limit_converted!) }}
                 }
-              </div>
-              <div class="label" style="margin-top:10px">Deuda</div>
-              <div class="value big">
-                @if(summaryState === 'ready'){
-                  {{ formatBs(displayCreditUsed) }} Bs
-                } @else if(summaryState === 'fallback'){
-                  <span class="text-muted">—</span>
-                } @else {
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                }
-              </div>
-            </div>
-
-            <div class="metric-box">
-              <div class="label">Pago minimo</div>
-              <div class="value big">
-                @if(summaryState === 'ready' && customerProduct){
-                  {{ formatBs(customerProduct.amount_share_to_pay || 0) }} Bs
-                } @else if(summaryState === 'fallback'){
-                  <span class="text-muted">—</span>
-                } @else {
-                  <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
-                }
-              </div>
-            </div>
+              } @else {
+                Cupo activo
+              }
+            </span>
           </div>
 
-          <div class="summary-col">
-            <div class="metric-box pay-box" [class.pay-box--expired]="isPayBeforeExpired">
-              <div>
-                <div class="label">{{ payBeforeLabel }}</div>
-                <div class="value">
+          <div class="so-summary-card__grid">
+            <div class="so-summary-card__col">
+              <span class="so-summary-card__label">Disponible (Bs.)</span>
+              <strong class="so-summary-card__amount so-summary-card__amount--gold">
+                @if(summaryState === 'ready'){
+                  {{ formatBs(displayCreditAvailable) }}
+                } @else if(summaryState === 'fallback'){
+                  —
+                } @else {
+                  <ion-spinner name="crescent" class="inline-spinner"></ion-spinner>
+                }
+              </strong>
+              @if(summaryState === 'ready' && customerProduct && customerProduct.available_converted != null){
+                <span class="so-summary-card__usd">
+                  USD {{ formatBs(customerProduct.available_converted) }}
+                </span>
+              }
+            </div>
+
+            <div class="so-summary-card__divider" aria-hidden="true"></div>
+
+            <div class="so-summary-card__col">
+              <span class="so-summary-card__label">Deuda total (Bs.)</span>
+              <strong class="so-summary-card__amount">
+                @if(summaryState === 'ready'){
+                  {{ formatBs(displayCreditUsed) }}
+                } @else if(summaryState === 'fallback'){
+                  —
+                } @else {
+                  <ion-spinner name="crescent" class="inline-spinner"></ion-spinner>
+                }
+              </strong>
+              @if(summaryState === 'ready' && customerProduct && (customerProduct.amount_used_converted ?? 0) > 0){
+                <span class="so-summary-card__usd">
+                  USD {{ formatBs(customerProduct.amount_used_converted!) }}
+                </span>
+              }
+              @if(summaryState === 'ready' && customerProduct){
+                <span class="so-summary-card__sub">
+                  Pago mín.: {{ formatBs(customerProduct.amount_share_to_pay || 0) }} Bs
+                  @if((customerProduct.amount_share_to_pay_converted ?? 0) > 0){
+                    (USD {{ formatBs(customerProduct.amount_share_to_pay_converted!) }})
+                  }
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="so-summary-card__footer">
+            <div class="so-summary-card__due">
+              <span class="so-summary-card__due-label">{{ payBeforeLabel }}</span>
+              <span class="due-pill" [class.due-pill--expired]="isPayBeforeExpired">
+                <i class="feather icon-calendar"></i>
+                <span>
                   @if(summaryState === 'ready'){
                     {{ formattedPayBefore }}
-                  } @else if(summaryState === 'fallback'){
-                    <span class="text-muted">—</span>
                   } @else {
-                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
+                    —
                   }
-                </div>
-              </div>
-              <div class="so-pay-hint">
-                Limite:
-                <strong>
-                  @if(summaryState === 'ready'){
-                    {{ formatBs(displayCreditLimit) }} Bs
-                  } @else if(summaryState === 'fallback'){
-                    <span class="text-muted">—</span>
-                  } @else {
-                    <ion-spinner name="crescent" style="width:16px;height:16px;vertical-align:middle;"></ion-spinner>
-                  }
-                </strong>
-              </div>
+                </span>
+              </span>
             </div>
+
+            @if(summaryState === 'ready' && displayCreditUsed > 0){
+              <a routerLink="/admin/pagar-deuda" class="btn-arys-pay-sm text-decoration-none">
+                <i class="feather icon-credit-card"></i>
+                <span>Abonar</span>
+              </a>
+            }
           </div>
-        </div>
+        </section>
 
         @if(summaryState === 'fallback' && summaryMessage){
-          <div class="info-box mt-3 d-flex align-items-center justify-content-between">
-            <div class="info-content" style="flex:1">
-              <p><strong>Aviso:</strong> {{ summaryMessage }}</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-outline-primary ms-2" style="white-space:nowrap" (click)="retryLoadSummary()">
-              <i class="feather icon-rotate-cw me-1"></i> Reintentar
+          <div class="so-fallback-notice">
+            <p class="mb-0"><strong>Aviso:</strong> {{ summaryMessage }}</p>
+            <button type="button" class="btn-retry-pill" (click)="retryLoadSummary()">
+              <i class="feather icon-rotate-cw"></i>
+              <span>Reintentar</span>
             </button>
           </div>
         }
 
-        <div class="link-action">
-          Ordenes de servicio recibidas ({{ pendingOrders.length }})
+        <div class="so-list-heading">
+          <span>Órdenes recibidas</span>
+          <span class="so-list-heading__count">{{ pendingOrders.length }}</span>
         </div>
-
 
         @for(order of pendingOrders; track order.order_id){
           <div class="section-card so-order-card">
+            <div class="so-order-card__shimmer" aria-hidden="true"></div>
 
             <div class="order-head">
               <div>
@@ -159,6 +162,9 @@
                   <ion-spinner name="crescent" style="width:18px;height:18px;vertical-align:middle;"></ion-spinner>
                 }
               </div>
+              @if(order.amount > 0){
+                <span class="amount-usd">USD {{ formatBs(order.amount) }}</span>
+              }
             </div>
 
             @if(activeOrderId === order.order_id){
@@ -298,11 +304,13 @@
 
           </div>
         } @empty {
-          <p class="empty-msg">No tienes ordenes de servicio pendientes</p>
+          <div class="so-empty-box">
+            <i class="feather icon-inbox"></i>
+            <p class="mb-0">No tienes órdenes de servicio pendientes.</p>
+          </div>
         }
 
       </div>
-      <br /><br /><br /><br />
     </main>
     <app-tab />
   </div>

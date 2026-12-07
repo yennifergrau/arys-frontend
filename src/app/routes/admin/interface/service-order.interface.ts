@@ -80,8 +80,12 @@ export interface CustomerProductSummary {
   id: string;
   cardnumber: string;
   limit: number;
+  limit_converted?: number;
   available: number;
+  available_converted?: number;
   amount_used: number;
+  amount_used_converted?: number;
   amount_share_to_pay: number;
+  amount_share_to_pay_converted?: number;
   credit_pay_before: string;
 }
