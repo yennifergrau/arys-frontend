@@ -24,7 +24,8 @@ export class UpdateRequiredService {
         : customUrlOrLinks || {};
 
     const text =
-      (message || '').trim() || 'Debes actualizar la aplicación para continuar.';
+      (message || '').trim() ||
+      'Hay una nueva versión disponible de ARYS. Por favor, actualiza la aplicación para continuar.';
 
     const alert = await this.alertCtrl.create({
       header: 'Actualización requerida',

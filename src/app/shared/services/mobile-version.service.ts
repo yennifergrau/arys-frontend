@@ -53,7 +53,8 @@ export class MobileVersionService {
         playStoreUrl: (this.config as any)?.playStoreUrl,
         appStoreUrl: (this.config as any)?.appStoreUrl,
       },
-      this.config.message || 'Debes actualizar la aplicación para continuar.'
+      this.config.message ||
+        'Hay una nueva versión disponible de ARYS. Por favor, actualiza la aplicación para continuar.'
     );
   }
 

@@ -18,7 +18,7 @@ export const environment = {
   stores: {
     playStoreUrl: 'https://play.google.com/store/apps/details?id=finanziamiento.arys',
     playStoreMarketUri: 'market://details?id=finanziamiento.arys',
-    appStoreUrl: '',
+    appStoreUrl: 'https://apps.apple.com/app/arysauto/id6814911744',
   },
   url_app_ventas: 'https://poliza.arys.polizaqui.com',
   joinClubUrl: 'https://arys.polizaqui.com?id=257',
