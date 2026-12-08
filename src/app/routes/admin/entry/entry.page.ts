@@ -1,6 +1,5 @@
 import { Component, inject, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { jwtDecode } from 'jwt-decode';
@@ -18,7 +17,7 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
   templateUrl: './entry.page.html',
   styleUrls: ['./entry.page.scss'],
   standalone: true,
-  imports: [CommonModule, HttpClientModule, SpinnerComponent, TabComponent],
+  imports: [CommonModule, SpinnerComponent, TabComponent],
   providers: [DataArysService, ServiceOrderService],
 })
 export class EntryPage implements OnInit {

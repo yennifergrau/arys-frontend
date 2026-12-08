@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { NavController } from '@ionic/angular';
 import { register } from '../../../shared/interface/auth.interface';
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { timer } from 'rxjs';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
@@ -32,7 +32,6 @@ type DataControl = register;
     FormsModule,
     RouterLink,
     ReactiveFormsModule,
-    HttpClientModule,
     SpinnerComponent,
     NgxMaskDirective,
   ],

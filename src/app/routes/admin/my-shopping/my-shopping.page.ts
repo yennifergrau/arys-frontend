@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { DataArysService } from '../services/data-arys.service';
-import { HttpClientModule } from '@angular/common/http';
 import {jwtDecode} from 'jwt-decode'
 import { EmissionDetailsService } from '../services/emission-details.service';
 import { TokenStoreService } from 'src/app/shared/services/token-store.service';
@@ -14,7 +13,7 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
   templateUrl: './my-shopping.page.html',
   styleUrls: ['./my-shopping.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink,TabComponent,HttpClientModule],
+  imports: [CommonModule, FormsModule, RouterLink,TabComponent],
   providers:[DataArysService]
 })
 export class MyShoppingPage implements OnInit {

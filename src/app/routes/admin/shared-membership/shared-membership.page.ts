@@ -6,7 +6,6 @@ import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { EmissionDetailsService } from '../services/emission-details.service';
 import { NotificationService } from 'src/app/shared/services/notification.service';
 import { MeritopService } from '../services/meritop.service';
-import { HttpClientModule } from '@angular/common/http';
 import { userCreateCustomer } from '../interface/meritop.interface';
 import { environment } from 'src/environments/environment';
 import { openWhatsapp } from 'src/app/shared/utils/whatsapp.util';
@@ -21,7 +20,6 @@ import { openWhatsapp } from 'src/app/shared/utils/whatsapp.util';
     FormsModule,
     RouterLink,
     TabComponent,
-    HttpClientModule
     ],
     providers:[MeritopService]
 })

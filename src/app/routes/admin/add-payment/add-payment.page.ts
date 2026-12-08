@@ -19,7 +19,6 @@ import { Router, RouterLink } from '@angular/router';
 import { MeritopService } from '../services/meritop.service';
 import { resolveMeritopClientIdentity } from '../utils/meritop-identity.util';
 import { JsonLoaderService } from '../services/json-loader.service';
-import { HttpClientModule } from '@angular/common/http';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { listBank } from '../interface/meritop.interface';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
@@ -37,7 +36,6 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
     FormsModule,
     ReactiveFormsModule,
     RouterLink,
-    HttpClientModule,
     SpinnerComponent,
     NgxMaskDirective,
   ],

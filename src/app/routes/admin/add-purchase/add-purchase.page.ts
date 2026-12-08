@@ -11,7 +11,6 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
-import { HttpClientModule } from '@angular/common/http';
 import { MeritopService } from '../services/meritop.service';
 import { addPurchased, data_customer } from '../interface/meritop.interface';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
@@ -33,7 +32,6 @@ import { resolveMeritopClientIdentity } from '../utils/meritop-identity.util';
     RouterLink,
     TabComponent,
     NgxMaskDirective,
-    HttpClientModule,
     ReactiveFormsModule,
     SpinnerComponent,
     FormatCurrencyPipe,

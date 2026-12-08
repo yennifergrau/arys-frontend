@@ -5,7 +5,6 @@ import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { Router, RouterLink } from '@angular/router';
 import { JsonLoaderService } from '../services/json-loader.service';
 import { MeritopService } from '../services/meritop.service';
-import { HttpClientModule } from '@angular/common/http';
 import { commerce, customer, data_commerce, data_customer } from '../interface/meritop.interface';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { EmissionDetailsService } from '../services/emission-details.service';
@@ -24,7 +23,6 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
     FormsModule,
     TabComponent,
     RouterLink,
-    HttpClientModule,
     SpinnerComponent],
   providers:[MeritopService, JsonLoaderService, ServiceOrderService]
 })

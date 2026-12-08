@@ -1,4 +1,3 @@
-import { HttpClientModule } from '@angular/common/http';
 import { Component, inject, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -35,7 +34,6 @@ import { environment } from 'src/environments/environment';
     ReactiveFormsModule,
     NgxMaskDirective,
     SpinnerComponent,
-    HttpClientModule,
   ],
   providers: [provideNgxMask(), EmissionService],
 })

@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
 import { NavController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
@@ -22,7 +21,7 @@ type ServiceOption = {
   templateUrl: './service-request.page.html',
   styleUrls: ['./service-request.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, FormsModule],
 })
 export class ServiceRequestPage implements OnInit {
   private navCtrl = inject(NavController);

@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AwsService } from 'src/app/shared/services/aws.service';
 import { SafeResourceUrl  } from '@angular/platform-browser';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -19,7 +19,6 @@ import { EmissionDetailsService } from '../services/emission-details.service';
   imports: [
     CommonModule,
     FormsModule,
-    HttpClientModule,
     SpinnerComponent,
     RouterLink,
   ],

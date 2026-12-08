@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
 import { jwtDecode } from 'jwt-decode';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
@@ -33,7 +32,6 @@ import {
     FormsModule,
     RouterLink,
     TabComponent,
-    HttpClientModule,
     SpinnerComponent,
     FormatCurrencyPipe,
   ],

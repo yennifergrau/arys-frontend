@@ -14,7 +14,6 @@ import { NotificationService } from 'src/app/shared/services/notification.servic
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { timer } from 'rxjs';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { HttpClientModule } from '@angular/common/http';
 import { formatValidator } from 'src/utils/match.validator';
 import { environment } from 'src/environments/environment';
 
@@ -29,7 +28,6 @@ import { environment } from 'src/environments/environment';
     FormsModule,
     ReactiveFormsModule,
     SpinnerComponent,
-    HttpClientModule
   ],
   providers:[AuthService]
 })

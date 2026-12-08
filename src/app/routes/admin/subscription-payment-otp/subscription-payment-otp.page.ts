@@ -1,5 +1,4 @@
 import { NavController } from '@ionic/angular';
-import { HttpClientModule } from '@angular/common/http';
 import {
   AfterViewInit,
   Component,
@@ -42,7 +41,6 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
     SpinnerComponent,
     RouterLink,
     ReactiveFormsModule,
-    HttpClientModule,
   ],
   providers: [
     PaymentService,

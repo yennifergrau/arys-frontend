@@ -19,7 +19,6 @@ import {
   data_customer,
 } from '../interface/meritop.interface';
 import { MeritopService } from '../services/meritop.service';
-import { HttpClientModule } from '@angular/common/http';
 import { JsonLoaderService } from '../services/json-loader.service';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { FormatCurrencyPipe } from '../pipes/currency.pipe';
@@ -79,7 +78,6 @@ type MeritopSummary = {
     CommonModule,
     FormsModule,
     TabComponent,
-    HttpClientModule,
     SpinnerComponent,
     FormatCurrencyPipe,
   ],

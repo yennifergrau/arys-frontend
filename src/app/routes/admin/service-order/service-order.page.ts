@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { ServiceOrderService } from '../services/service-order.service';
-import { HttpClientModule } from '@angular/common/http';
 import { jwtDecode } from 'jwt-decode';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { ServiceOrder, CreditInfo, ApplyCreditResponse, CustomerProductSummary } from '../interface/service-order.interface';
@@ -36,7 +35,6 @@ import { catchError, of } from 'rxjs';
     IonicModule,
     RouterLink,
     TabComponent,
-    HttpClientModule,
     SpinnerComponent,
   ],
   providers: [ServiceOrderService, DataArysService]

@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
 import { customer, data_customer } from '../interface/meritop.interface';
 import { JsonLoaderService } from '../services/json-loader.service';
 import { MeritopService } from '../services/meritop.service';
-import { HttpClientModule } from '@angular/common/http';
 import { FormatCurrencyPipe } from '../pipes/currency.pipe';
 import { EmissionDetailsService } from '../services/emission-details.service';
 import { resolveMeritopClientIdentity } from '../utils/meritop-identity.util';
@@ -22,7 +21,6 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
      FormsModule,
      TabComponent,
      RouterLink,
-     HttpClientModule,
      FormatCurrencyPipe
     ],
     providers:[MeritopService,JsonLoaderService]

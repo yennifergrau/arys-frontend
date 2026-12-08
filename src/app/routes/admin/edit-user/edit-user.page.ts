@@ -2,7 +2,6 @@ import { Component, inject, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import {jwtDecode} from 'jwt-decode'
 import { edit_profile } from '../interface/arys.interface';
@@ -19,7 +18,6 @@ import { TokenStoreService } from 'src/app/shared/services/token-store.service';
     CommonModule,
     FormsModule,
     RouterLink,
-    HttpClientModule,
     ReactiveFormsModule,
     SpinnerComponent,
     NgxMaskDirective,

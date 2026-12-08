@@ -5,7 +5,6 @@ import { RouterLink } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { DataArysService } from '../services/data-arys.service';
-import { HttpClientModule } from '@angular/common/http';
 import { jwtDecode } from 'jwt-decode';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { TokenStoreService } from 'src/app/shared/services/token-store.service';
@@ -22,7 +21,6 @@ import { MembershipSessionService } from '../services/membership-session.service
     FormsModule,
     RouterLink,
     TabComponent,
-    HttpClientModule,
     SpinnerComponent,
   ],
   providers: [DataArysService],

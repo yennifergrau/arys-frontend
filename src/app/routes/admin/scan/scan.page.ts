@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AwsService } from 'src/app/shared/services/aws.service';
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
@@ -19,7 +19,6 @@ import { EmissionDetailsService } from '../services/emission-details.service';
     FormsModule,
     SpinnerComponent,
     RouterLink,
-    HttpClientModule,
   ],
   providers: [AwsService],
 })

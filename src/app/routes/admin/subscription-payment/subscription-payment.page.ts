@@ -1,5 +1,4 @@
 import { NavController } from '@ionic/angular';
-import { HttpClientModule } from '@angular/common/http';
 import { Component, inject, LOCALE_ID, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import {
@@ -32,7 +31,6 @@ registerLocaleData(localeEs, 'es');
     SpinnerComponent,
     DecimalPipe,
     NgxMaskDirective,
-    HttpClientModule,
   ],
   providers: [PaymentService, provideNgxMask(), EmissionDetailsService,{ provide: LOCALE_ID, useValue: 'es' }],
 })

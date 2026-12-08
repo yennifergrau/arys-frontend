@@ -5,7 +5,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { BiometricAuthService } from 'src/app/shared/services/biometric-auth.service';
-import { HttpClientModule } from '@angular/common/http';
 import { matchFieldsValidator, strongPasswordValidator, strongPasswordErrorMessage } from 'src/utils/match.validator';
 
 
@@ -20,7 +19,6 @@ import { matchFieldsValidator, strongPasswordValidator, strongPasswordErrorMessa
     RouterLink,
     SpinnerComponent,
     ReactiveFormsModule,
-    HttpClientModule
     ],
     providers:[AuthService]
 })

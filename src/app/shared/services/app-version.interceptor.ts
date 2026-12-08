@@ -4,9 +4,31 @@ import { catchError, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { UpdateRequiredService } from './update-required.service';
 
+const ARYS_BACKEND_BASES: readonly string[] = Array.from(
+  new Set(
+    [
+      environment.authentication,
+      environment.sarys?.url,
+      environment.arys?.url,
+      environment.meritop?.url,
+      environment.user?.url,
+    ]
+      .filter((u): u is string => typeof u === 'string' && u.length > 0)
+      .map((u) => u.replace(/\/+$/, '').toLowerCase())
+  )
+);
+
+function isArysBackendRequest(url: string): boolean {
+  const normalized = (url || '').toLowerCase();
+  return ARYS_BACKEND_BASES.some(
+    (base) => normalized === base || normalized.startsWith(`${base}/`) || normalized.startsWith(`${base}?`)
+  );
+}
+
 export const appVersionInterceptor: HttpInterceptorFn = (req, next) => {
   const versionCode = Number(environment.appVersionCode || 0);
-  const cloned = versionCode > 0
+  const shouldAttachHeader = versionCode > 0 && isArysBackendRequest(req.url);
+  const cloned = shouldAttachHeader
     ? req.clone({
         setHeaders: {
           'X-App-Version-Code': String(versionCode),

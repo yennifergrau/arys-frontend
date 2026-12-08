@@ -1,5 +1,4 @@
 import { NavController } from '@ionic/angular';
-import { HttpClientModule } from '@angular/common/http';
 import { Component, inject, OnInit, Renderer2 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -33,7 +32,6 @@ import { firstValueFrom } from 'rxjs';
     RouterLink,
     SpinnerComponent,
     NgxMaskDirective,
-    HttpClientModule,
   ],
   providers: [EmissionService, DataArysService, provideNgxMask()],
 })

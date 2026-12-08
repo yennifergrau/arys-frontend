@@ -20,7 +20,7 @@ import {
 
 } from '@angular/forms';
 
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 
@@ -70,7 +70,6 @@ import { MERITOP_SUMMARY_CACHE_KEY } from '../services/meritop-summary-cache.ser
 
     FormsModule,
 
-    HttpClientModule,
 
     SpinnerComponent,
 
