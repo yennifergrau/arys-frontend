@@ -114,3 +114,16 @@
 </div>
 
 <div class="toast-container" id="toastContainer-create-custormer"></div>
+
+<app-otp-verification-modal
+  [open]="showCreditOtpModal"
+  purpose="credit_form"
+  [channels]="creditOtpChannels"
+  [email]="creditOtpEmail"
+  [phone]="creditOtpPhone"
+  [prefix]="creditOtpPrefix"
+  [rif]="creditOtpRif"
+  [nombre]="creditOtpNombre"
+  (verified)="onCreditOtpVerified($event)"
+  (cancelled)="onCreditOtpCancelled()"
+></app-otp-verification-modal>

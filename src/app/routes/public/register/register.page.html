@@ -388,3 +388,16 @@
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
+
+<app-otp-verification-modal
+  [open]="showOtpModal"
+  purpose="register"
+  [channels]="['whatsapp', 'email']"
+  [email]="emailControl.value || ''"
+  [phone]="phoneControl.value || ''"
+  [prefix]="formAuth.get('prefix')?.value || 'V'"
+  [rif]="rifControl.value || ''"
+  [nombre]="nameControl.value || ''"
+  (verified)="onOtpVerified($event)"
+  (cancelled)="onOtpCancelled()"
+></app-otp-verification-modal>

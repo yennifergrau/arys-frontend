@@ -18,6 +18,10 @@ import { SpinnerComponent } from 'src/app/shared/components/spinner.component';
 import { timer } from 'rxjs';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { NotificationService } from 'src/app/shared/services/notification.service';
+import {
+  OtpVerificationModalComponent,
+  OtpVerificationResult,
+} from 'src/app/shared/components/otp-verification-modal/otp-verification-modal.component';
 import { matchFieldsValidator, formatValidator, strongPasswordValidator, strongPasswordErrorMessage } from 'src/utils/match.validator';
 
 type DataControl = register;
@@ -34,6 +38,7 @@ type DataControl = register;
     ReactiveFormsModule,
     SpinnerComponent,
     NgxMaskDirective,
+    OtpVerificationModalComponent,
   ],
   providers: [AuthService, provideNgxMask()],
 })
@@ -47,6 +52,8 @@ export class RegisterPage implements OnInit {
   public isTerminosAccepted: boolean = false;
   public showTerminosError: boolean = false;
   public showPassword: boolean = false;
+  public showOtpModal: boolean = false;
+  private pendingRegisterData: DataControl | null = null;
   private REGEX_STRING = /^[a-zA-ZñÑáéíóúÁÉÍÓÚ\s]{1,20}$/
   private REGEX_EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   private REGEX_NUMBER = /^(212|412|414|416|422|424|426)[0-9]{7}$/;
@@ -443,51 +450,72 @@ export class RegisterPage implements OnInit {
           rif: normalizedRif,
         };
 
-        this._authService.register(data).subscribe({
-          next: async (response) => {
-            this.showLoading = false;
-            this.mostrarToast('¡Registro exitoso!', 'toast-success');
-            this.send_email();
-            timer(4000).subscribe(() => {
-              this.navCtrl.navigateRoot('/login');
-            });
-          },
-          error: async (err: HttpErrorResponse) => {
-            this.showLoading = false;
-            if (err.status >= 500) {
-              this.mostrarToast(`Error de comunicación, ${err.status}`, 'toast-error');
-              return;
-            }
-
-            const { message, field } = this.extractRegisterErrorMessage(err);
-
-            if (field === 'email') {
-              this.emailControl.setErrors({
-                ...(this.emailControl.errors || {}),
-                emailTaken: true,
-              });
-              this.emailControl.markAsTouched();
-            } else if (field === 'rif') {
-              this.rifControl.setErrors({
-                ...(this.rifControl.errors || {}),
-                rifTaken: true,
-              });
-              this.rifControl.markAsTouched();
-            } else if (field === 'phone') {
-              this.phoneControl.setErrors({
-                ...(this.phoneControl.errors || {}),
-                phoneTaken: true,
-              });
-              this.phoneControl.markAsTouched();
-            }
-
-            this.mostrarToast(message, 'toast-error');
-          },
-        });
+        this.pendingRegisterData = data;
+        this.showLoading = false;
+        this.showOtpModal = true;
     } catch (e) {
       this.showLoading = false;
       console.error('Error al enviar la informacion', e);
     }
+  }
+
+  public onOtpCancelled(): void {
+    this.showOtpModal = false;
+    this.pendingRegisterData = null;
+  }
+
+  public onOtpVerified(tokens: OtpVerificationResult): void {
+    this.showOtpModal = false;
+    if (!this.pendingRegisterData) return;
+
+    this.showLoading = true;
+    const payload = {
+      ...this.pendingRegisterData,
+      email_verification_token: tokens.email_verification_token,
+      whatsapp_verification_token: tokens.whatsapp_verification_token,
+    };
+
+    this._authService.register(payload).subscribe({
+      next: async () => {
+        this.showLoading = false;
+        this.mostrarToast('¡Registro exitoso!', 'toast-success');
+        this.send_email();
+        timer(4000).subscribe(() => {
+          this.navCtrl.navigateRoot('/login');
+        });
+      },
+      error: async (err: HttpErrorResponse) => {
+        this.showLoading = false;
+        if (err.status >= 500) {
+          this.mostrarToast(`Error de comunicación, ${err.status}`, 'toast-error');
+          return;
+        }
+
+        const { message, field } = this.extractRegisterErrorMessage(err);
+
+        if (field === 'email') {
+          this.emailControl.setErrors({
+            ...(this.emailControl.errors || {}),
+            emailTaken: true,
+          });
+          this.emailControl.markAsTouched();
+        } else if (field === 'rif') {
+          this.rifControl.setErrors({
+            ...(this.rifControl.errors || {}),
+            rifTaken: true,
+          });
+          this.rifControl.markAsTouched();
+        } else if (field === 'phone') {
+          this.phoneControl.setErrors({
+            ...(this.phoneControl.errors || {}),
+            phoneTaken: true,
+          });
+          this.phoneControl.markAsTouched();
+        }
+
+        this.mostrarToast(message, 'toast-error');
+      },
+    });
   }
 
 

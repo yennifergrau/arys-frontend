@@ -51,6 +51,11 @@ import {
 } from '../utils/meritop-identity.util';
 import { TokenStoreService } from 'src/app/shared/services/token-store.service';
 import { MERITOP_SUMMARY_CACHE_KEY } from '../services/meritop-summary-cache.service';
+import { ContactOtpService, OtpChannel } from 'src/app/shared/services/contact-otp.service';
+import {
+  OtpVerificationModalComponent,
+  OtpVerificationResult,
+} from 'src/app/shared/components/otp-verification-modal/otp-verification-modal.component';
 
 
 
@@ -78,6 +83,7 @@ import { MERITOP_SUMMARY_CACHE_KEY } from '../services/meritop-summary-cache.ser
     ReactiveFormsModule,
 
     NgxMaskDirective,
+    OtpVerificationModalComponent,
 
   ],
 
@@ -95,8 +101,18 @@ export class CreateCustomerPage implements OnInit {
 
   private access = inject(UserAccessService);
   private tokenStore = inject(TokenStoreService);
+  private contactOtp = inject(ContactOtpService);
 
   public showLoading = false;
+  public showCreditOtpModal = false;
+  public creditOtpChannels: OtpChannel[] = ['whatsapp', 'email'];
+  public creditOtpEmail = '';
+  public creditOtpPhone = '';
+  public creditOtpPrefix = 'V';
+  public creditOtpRif = '';
+  public creditOtpNombre = '';
+  private verifiedCreditFingerprint: string | null = null;
+  private isCheckingCreditOtpStatus = false;
 
   public emissionForm!: FormGroup;
 
@@ -542,6 +558,66 @@ export class CreateCustomerPage implements OnInit {
 
       const fv = this.emissionForm.value;
 
+      const creditEmail = String(fv?.email || '').trim();
+      const creditPhone = String(fv?.phone_number || '').trim();
+      const creditFp = this.buildCreditOtpFingerprint(creditEmail, creditPhone, docPrefix, docIdVal);
+
+      if (this.verifiedCreditFingerprint !== creditFp) {
+        if (this.isCheckingCreditOtpStatus) return;
+        this.isCheckingCreditOtpStatus = true;
+        this.showLoading = true;
+        const actorToken = this.getAccessToken();
+        const actorRole = String(
+          actorToken?.['tipo_entidad'] || actorToken?.['perfil'] || actorToken?.['role'] || ''
+        )
+          .trim()
+          .toLowerCase();
+        this.contactOtp
+          .getStatus({
+            email: creditEmail,
+            phone: creditPhone,
+            prefix: docPrefix,
+            rif: docIdVal,
+            actor_prefix: actorToken?.['prefix'] ? String(actorToken['prefix']).trim().toUpperCase() : undefined,
+            actor_rif: actorToken?.['rif'] ? String(actorToken['rif']).replace(/\D/g, '') : undefined,
+            actor_email: actorToken?.['email'] ? String(actorToken['email']).trim().toLowerCase() : undefined,
+            actor_role: actorRole || undefined,
+          })
+          .subscribe({
+            next: (res) => {
+              this.isCheckingCreditOtpStatus = false;
+              const required = Array.isArray(res?.required_channels)
+                ? res.required_channels
+                : (['whatsapp', 'email'] as OtpChannel[]);
+              if (required.length === 0) {
+                this.verifiedCreditFingerprint = creditFp;
+                this.onSubmit();
+                return;
+              }
+              this.showLoading = false;
+              this.creditOtpEmail = creditEmail;
+              this.creditOtpPhone = creditPhone;
+              this.creditOtpPrefix = docPrefix || 'V';
+              this.creditOtpRif = docIdVal;
+              this.creditOtpNombre = String(fv?.name || '').trim();
+              this.creditOtpChannels = required;
+              this.showCreditOtpModal = true;
+            },
+            error: () => {
+              this.isCheckingCreditOtpStatus = false;
+              this.showLoading = false;
+              this.creditOtpEmail = creditEmail;
+              this.creditOtpPhone = creditPhone;
+              this.creditOtpPrefix = docPrefix || 'V';
+              this.creditOtpRif = docIdVal;
+              this.creditOtpNombre = String(fv?.name || '').trim();
+              this.creditOtpChannels = ['whatsapp', 'email'];
+              this.showCreditOtpModal = true;
+            },
+          });
+        return;
+      }
+
 
 
       this._arysService
@@ -660,6 +736,31 @@ export class CreateCustomerPage implements OnInit {
 
     }
 
+  }
+
+  private buildCreditOtpFingerprint(email: string, phone: string, prefix: string, rif: string): string {
+    return [
+      String(prefix || 'V').trim().toUpperCase(),
+      String(rif || '').replace(/\D/g, ''),
+      String(email || '').trim().toLowerCase(),
+      String(phone || '').replace(/\D/g, ''),
+    ].join('|');
+  }
+
+  public onCreditOtpVerified(_tokens: OtpVerificationResult): void {
+    this.showCreditOtpModal = false;
+    this.verifiedCreditFingerprint = this.buildCreditOtpFingerprint(
+      this.creditOtpEmail,
+      this.creditOtpPhone,
+      this.creditOtpPrefix,
+      this.creditOtpRif
+    );
+    this.onSubmit();
+  }
+
+  public onCreditOtpCancelled(): void {
+    this.showCreditOtpModal = false;
+    this.showLoading = false;
   }
 
 }

@@ -1,0 +1,71 @@
+<div class="otp-backdrop" *ngIf="open">
+  <div class="otp-card" role="dialog" aria-modal="true" aria-labelledby="otp-modal-title">
+    <div class="otp-header">
+      <h3 id="otp-modal-title">Verificación de seguridad</h3>
+      <button type="button" class="otp-close" (click)="onCancel()" aria-label="Cerrar">&times;</button>
+    </div>
+
+    <div class="otp-steps" *ngIf="orderedChannels.length > 1">
+      <div
+        class="otp-step"
+        *ngFor="let ch of orderedChannels; let i = index"
+        [class.active]="activeChannel === ch"
+        [class.done]="verifiedChannels[ch]"
+      >
+        <span class="otp-step-dot">{{ verifiedChannels[ch] ? '✓' : i + 1 }}</span>
+        <span>{{ ch === 'whatsapp' ? 'WhatsApp' : 'Correo' }}</span>
+      </div>
+    </div>
+
+    <p class="otp-subtitle">
+      <ng-container *ngIf="activeChannel === 'whatsapp'">
+        Ingresa el código de 6 dígitos enviado por <strong>WhatsApp</strong> al {{ maskedTarget }}.
+      </ng-container>
+      <ng-container *ngIf="activeChannel === 'email'">
+        Ingresa el código de 6 dígitos enviado a tu <strong>correo</strong> {{ maskedTarget }}.
+      </ng-container>
+    </p>
+
+    <div class="otp-info" *ngIf="infoMessage && !errorMessage">{{ infoMessage }}</div>
+    <div class="otp-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <input
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      maxlength="6"
+      class="otp-input"
+      placeholder="000000"
+      [ngModel]="code"
+      (ngModelChange)="onCodeInput($event)"
+      (keyup.enter)="submitCode()"
+      [disabled]="isVerifying"
+    />
+
+    <button
+      type="button"
+      class="otp-btn-primary"
+      (click)="submitCode()"
+      [disabled]="isVerifying || isSending || code.length !== 6"
+    >
+      {{ isVerifying ? 'Verificando...' : 'Verificar código' }}
+    </button>
+
+    <div class="otp-actions">
+      <button
+        type="button"
+        class="otp-link"
+        (click)="sendCurrentCode()"
+        [disabled]="isSending || cooldownSeconds > 0"
+      >
+        <ng-container *ngIf="isSending">Enviando...</ng-container>
+        <ng-container *ngIf="!isSending && cooldownSeconds > 0">Reenviar en {{ cooldownSeconds }}s</ng-container>
+        <ng-container *ngIf="!isSending && cooldownSeconds === 0">Reenviar código</ng-container>
+      </button>
+
+      <button type="button" class="otp-link muted" (click)="onCancel()">
+        Cambiar datos
+      </button>
+    </div>
+  </div>
+</div>
