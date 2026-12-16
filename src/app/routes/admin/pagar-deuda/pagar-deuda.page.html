@@ -1103,3 +1103,49 @@
     </div>
   </div>
 </div>
+
+<!-- ========================================================================
+     MODAL AVISO: CAMBIO DE DATOS DE PAGO (BANCO PLAZA)
+     ======================================================================== -->
+<div
+  class="bank-change-backdrop"
+  *ngIf="isBankChangeNoticeOpen"
+  (click)="closeBankChangeNotice()"
+>
+  <div
+    class="bank-change-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bankChangeNoticeTitle"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="bank-change-modal__icon-wrap" aria-hidden="true">
+      <svg
+        class="bank-change-modal__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg>
+    </div>
+
+    <h4 class="bank-change-modal__title" id="bankChangeNoticeTitle">Atención</h4>
+    <p class="bank-change-modal__subtitle">Hemos cambiado los datos de pago</p>
+
+    <div class="bank-change-modal__divider" aria-hidden="true"></div>
+
+    <p class="bank-change-modal__body">
+      Ahora los pagos se realizan a <strong>Banco Plaza</strong>. Verifica los datos antes de realizar un pago.
+    </p>
+
+    <button type="button" class="bank-change-modal__btn" (click)="closeBankChangeNotice()">
+      Cerrar
+    </button>
+  </div>
+</div>

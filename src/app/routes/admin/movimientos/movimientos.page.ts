@@ -7,7 +7,7 @@ import { Transaction } from '../interface/meritop.interface';
 import { TabComponent } from 'src/app/shared/components/tab/tab.component';
 import { RouterLink } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
-import { finalize, of, catchError, switchMap, map } from 'rxjs';
+import { finalize, forkJoin, of, catchError, switchMap, map } from 'rxjs';
 import { DataArysService } from '../services/data-arys.service';
 import { MeritopSummaryCacheService } from '../services/meritop-summary-cache.service';
 import { resolveMeritopClientIdentity } from '../utils/meritop-identity.util';
@@ -642,8 +642,6 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
       doctype: this.docType,
       docid: this.docId,
       ProductId: this.productId,
-      channel: 'APP',
-      terminal: 'MOBILE_01',
       ip: '192.168.1.100'
     };
 
@@ -662,18 +660,32 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
           }
         });
     } else {
-      const requestByDate = {
-        ...request,
-        dateFrom: this.dateFrom,
-        dateTo: this.dateTo
-      };
+      const months = this.getMonthsInRange(this.dateFrom, this.dateTo);
+      const requests = months.map((dateQueryMonth) =>
+        this.meritopService
+          .getTransactionListByMonth({ ...request, dateQueryMonth })
+          .pipe(catchError(() => of({ transactions: [] })))
+      );
 
-      this.meritopService.getTransactionListByMonth(requestByDate)
+      forkJoin(requests)
         .pipe(finalize(() => this.showLoading = false))
         .subscribe({
-          next: (res) => {
-            const source = res?.transactions || [];
-            this.transactions = this.filterTransactionsByDateRange(this.prepareTransactions(source));
+          next: (responses) => {
+            const seen = new Set<string>();
+            const merged: any[] = [];
+            for (const res of responses) {
+              const items = Array.isArray(res?.transactions) ? res.transactions : [];
+              for (const tx of items) {
+                const key = tx?.id != null
+                  ? String(tx.id)
+                  : `${tx?.datetime || ''}|${tx?.reference || ''}|${tx?.amount ?? ''}`;
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  merged.push(tx);
+                }
+              }
+            }
+            this.transactions = this.filterTransactionsByDateRange(this.prepareTransactions(merged));
             this.groupTransactions();
           },
           error: () => {
@@ -682,6 +694,41 @@ export class MovimientosPage implements OnInit, ViewWillEnter {
           }
         });
     }
+  }
+
+  private getMonthsInRange(fromDate: string, toDate: string): string[] {
+    const parseYearMonth = (raw: string): { year: number; month: number } | null => {
+      const m = /^(\d{4})-(\d{2})/.exec(String(raw || '').trim());
+      if (!m) return null;
+      const year = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10);
+      if (month < 1 || month > 12) return null;
+      return { year, month };
+    };
+
+    const start = parseYearMonth(fromDate);
+    const end = parseYearMonth(toDate) || start;
+    if (!start || !end) {
+      const now = new Date();
+      const mon = String(now.getMonth() + 1).padStart(2, '0');
+      return [`${now.getFullYear()}-${mon}-01`];
+    }
+
+    const months: string[] = [];
+    let year = start.year;
+    let month = start.month;
+    const maxMonths = 24;
+
+    while ((year < end.year || (year === end.year && month <= end.month)) && months.length < maxMonths) {
+      months.push(`${year}-${String(month).padStart(2, '0')}-01`);
+      month += 1;
+      if (month > 12) {
+        month = 1;
+        year += 1;
+      }
+    }
+
+    return months.length ? months : [`${start.year}-${String(start.month).padStart(2, '0')}-01`];
   }
 
   private filterTransactionsByDateRange(source: Transaction[]): Transaction[] {
