@@ -108,6 +108,9 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
   public isDocTypeModalOpen = false;
   public isDatePickerOpen = false;
 
+  // Aviso de cambio de banco receptor (Banco Plaza)
+  public isBankChangeNoticeOpen = true;
+
   // Feedback copiar todos los datos
   public allCopiedFeedback = false;
   private allCopiedTimer: any = null;
@@ -201,6 +204,9 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
   }
 
   ionViewWillEnter(): void {
+    if (this.currentStep === 'method') {
+      this.isBankChangeNoticeOpen = true;
+    }
     if (this.skipNextMeritopViewRefresh) {
       this.skipNextMeritopViewRefresh = false;
       return;
@@ -208,6 +214,10 @@ export class PagarDeudaPage implements OnInit, ViewWillEnter {
     if (this.currentStep !== 'receipt') {
       this.refreshMeritopSilent();
     }
+  }
+
+  public closeBankChangeNotice(): void {
+    this.isBankChangeNoticeOpen = false;
   }
 
   // ---------------------------------------------------------------------------
